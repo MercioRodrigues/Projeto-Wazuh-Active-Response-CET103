@@ -176,19 +176,19 @@ Nesta fase configurei os **hostnames** e os **endereços IP internos** atribuíd
 - **rmarcio** (**Kali**) — 172.23.110.6/29 — **Máquina de apoio**: acesso remoto por SSH às máquinas, acesso ao **Wazuh Dashboard**, execução de **ataques de teste** e **scans,** escolhi o último endereço da rede. (ver Figura 5).
 
 ![](images/image3.png)
-<sub>**Figura 1 —** ip a e hostname na máquina **rodriguesm** (Ubuntu Server / Wazuh Server), com identificação da interface **em intnet 172.23.110.1/29**.</sub>
+*Figura 1 — ip a e hostname na máquina **rodriguesm** (Ubuntu Server / Wazuh Server), com identificação da interface **em intnet 172.23.110.1/29**.*
 
 ![](images/image4.png)
-<sub>**Figura 2 —** ip a e hostname na máquina **Mrodrigues** (Debian), com identificação da interface em **Intnet 172.23.110.2/29**.</sub>
+*Figura 2 — ip a e hostname na máquina **Mrodrigues** (Debian), com identificação da interface em **Intnet 172.23.110.2/29**.*
 
 ![](images/image5.png)
-<sub>**Figura 3 —** ip a e hostname na máquina **MR** (Rocky), com identificação da interface em **Intnet 172.23.110.3/29**.</sub>
+*Figura 3 — ip a e hostname na máquina **MR** (Rocky), com identificação da interface em **Intnet 172.23.110.3/29**.*
 
 ![](images/image6.png)
-<sub>**Figura 4 —** ipconfig /all na máquina **MarcioRodrigues** (Windows 10 / Wazuh Agent), com identificação do IPv4 em **Intnet 172.23.110.4/29**.</sub>
+*Figura 4 — ipconfig /all na máquina **MarcioRodrigues** (Windows 10 / Wazuh Agent), com identificação do IPv4 em **Intnet 172.23.110.4/29**.*
 
 ![](images/image7.png)
-<sub>**Figura 5 —** ip a e hostname na máquina **rmarcio** (Kali), com identificação da interface em **Intnet 172.23.110.6/29**.</sub>
+*Figura 5 — ip a e hostname na máquina **rmarcio** (Kali), com identificação da interface em **Intnet 172.23.110.6/29**.*
 
 # 2. Wazuh
 
@@ -201,7 +201,7 @@ O **Wazuh** é uma plataforma **open-source** de segurança utilizada para **pre
 Para compreender a instalação e a integração dos endpoints, é possível visualizar a arquitetura base indicada na documentação e no overview oficial (ver Figura 6).
 
 ![](images/image8.png)
-<sub>**Figura 6 —** Visão geral da arquitetura do Wazuh: endpoints com **Wazuh Agent** a enviar dados para os componentes centrais (**Wazuh Server**, **Wazuh Indexer** e **Wazuh Dashboard**).</sub>
+*Figura 6 — Visão geral da arquitetura do Wazuh: endpoints com **Wazuh Agent** a enviar dados para os componentes centrais (**Wazuh Server**, **Wazuh Indexer** e **Wazuh Dashboard**).*
 
 De forma resumida, o funcionamento é o seguinte:
 
@@ -249,7 +249,7 @@ Referência: documentação “Quickstart” do Wazuh:
 1.  **Acedi ao servidor por SSH a partir da máquina Kali (rmarcio)**, usando o IP interno da rede Intnet (ver Figura 7).
 
 ![](images/image9.png)
-<sub>**Figura 7 —** Acesso por SSH a partir do Kali (**rmarcio**) para o Wazuh Server (**rodriguesm / 172.23.110.1**).</sub>
+*Figura 7 — Acesso por SSH a partir do Kali (**rmarcio**) para o Wazuh Server (**rodriguesm / 172.23.110.1**).*
 
 2.  **Executei o instalador oficial (assistente de instalação)**, descarregando o script e iniciando a instalação “all-in-one” com a opção -a (ver Figura 8).
 
@@ -260,12 +260,12 @@ sudo bash ./wazuh-install.sh -a
 
 
 ![](images/image10.png)
-<sub>**Figura 8 —** Execução do instalador oficial (wazuh-install.sh -a) e início do assistente de instalação no servidor.</sub>
+*Figura 8 — Execução do instalador oficial (wazuh-install.sh -a) e início do assistente de instalação no servidor.*
 
 3.  **Confirmei o fim da instalação** e guardei as credenciais geradas automaticamente para o acesso ao dashboard (ver Figura 9).
 
 ![](images/image11.png)
-<sub>**Figura 9 —** Conclusão da instalação: credenciais geradas automaticamente.</sub>
+*Figura 9 — Conclusão da instalação: credenciais geradas automaticamente.*
 
 4.  **Validei o acesso ao Wazuh Dashboard** a partir do Kali, via browser para o IP do servidor (ver Figuras 10 e 11).
 
@@ -274,10 +274,10 @@ sudo bash ./wazuh-install.sh -a
 *https://172.23.110.1*
 
 ![](images/image12.png)
-<sub>**Figura 10 —** Página de login do Wazuh Dashboard acedida a partir do Kali em https://172.23.110.1.</sub>
+*Figura 10 — Página de login do Wazuh Dashboard acedida a partir do Kali em https://172.23.110.1.*
 
 ![](images/image13.png)
-<sub>**Figura 11 —** Dashboard (overview) após autenticação: instância funcional, ainda sem agentes registados.</sub>
+*Figura 11 — Dashboard (overview) após autenticação: instância funcional, ainda sem agentes registados.*
 
 5.  **Desativei atualizações automáticas do repositório Wazuh**, conforme recomendado na documentação, para não haver updates indesejáveis que comprometam o ambiente, comentando as entradas do repositório e atualizando o índice de pacotes (ver Figura 12).
 
@@ -288,7 +288,7 @@ sudo apt update
 
 
 ![](images/image14.png)
-<sub>**Figura 12 —** Desativação de updates automáticos do repositório Wazuh (comentário das linhas deb em wazuh.list) e apt update subsequente.</sub>
+*Figura 12 — Desativação de updates automáticos do repositório Wazuh (comentário das linhas deb em wazuh.list) e apt update subsequente.*
 
 6.  **Ativei logall no Wazuh Manager**, fazendo backup do ficheiro de configuração, editando ossec.conf e reiniciando o serviço wazuh-manager (ver Figuras 13 e 14).
 
@@ -309,10 +309,10 @@ sudo systemctl restart wazuh-manager
 
 
 ![](images/image15.png)
-<sub>**Figura 13 —** Backup do ficheiro ossec.conf, edição e reinício do serviço wazuh-manager.</sub>
+*Figura 13 — Backup do ficheiro ossec.conf, edição e reinício do serviço wazuh-manager.*
 
 ![](images/image16.png)
-<sub>**Figura 14 —** Configuração do Wazuh Manager: ativação de `<logall>yes</logall>` em /var/ossec/etc/ossec.conf.</sub>
+*Figura 14 — Configuração do Wazuh Manager: ativação de `<logall>yes</logall>` em /var/ossec/etc/ossec.conf.*
 
 ## 3.2. Criação de grupos
 
@@ -323,17 +323,17 @@ Antes de instalar os Wazuh Agents, criei grupos no Wazuh Dashboard para **agrupa
 1.  **Acedi ao Wazuh Dashboard** a partir do Kali e naveguei para **Agents management → Groups** (ver Figura 15).
 
 ![](images/image17.png)
-<sub>**Figura 15 —** Barra lateral do Wazuh Dashboard com acesso à secção **Groups** em *Agents management*.</sub>
+*Figura 15 — Barra lateral do Wazuh Dashboard com acesso à secção **Groups** em *Agents management*.*
 
 2.  Cliquei em **Add new group**, introduzi o nome **Linux** e confirmei a criação do grupo (ver Figura 16).
 
 ![](images/image18.png)
-<sub>**Figura 16 —** Criação do grupo **Linux** no Wazuh Dashboard através da opção **Add new group**.</sub>
+*Figura 16 — Criação do grupo **Linux** no Wazuh Dashboard através da opção **Add new group**.*
 
 3.  Repeti o mesmo procedimento para criar o grupo **Windows** e confirmei que ambos os grupos ficaram listados, juntamente com o grupo **default** (ver Figura 17).
 
 ![](images/image19.png)
-<sub>**Figura 17 —** Lista de grupos no Wazuh Dashboard após criação: **Linux** e **Windows**.</sub>
+*Figura 17 — Lista de grupos no Wazuh Dashboard após criação: **Linux** e **Windows**.*
 
 **Resultado esperado:**
 
@@ -352,17 +352,17 @@ Nesta etapa, instalei o Wazuh Agent na máquina **Debian (hostname: Mrodrigues)*
 1.  No Wazuh Dashboard, a partir da página *Overview*, cliquei em **Deploy new agent** para iniciar o assistente de instalação de um novo agente (ver Figura 18).
 
 ![](images/image20.png)
-<sub>**Figura 18 —** Botão **Deploy new agent** no *Overview* do Wazuh Dashboard para iniciar a instalação de um novo agente.</sub>
+*Figura 18 — Botão **Deploy new agent** no *Overview* do Wazuh Dashboard para iniciar a instalação de um novo agente.*
 
 2.  No assistente, selecionei o pacote para **Linux (DEB amd64)** e confirmei o **Server address = 172.23.110.1**. Defini também o nome do agente como **Mrodrigues** (ver Figura 19).
 
 ![](images/image21.png)
-<sub>**Figura 19 —** Seleção do tipo de agente (Linux/DEB) e definição do endereço do servidor (**172.23.110.1**) e do nome do agente (**Mrodrigues**).</sub>
+*Figura 19 — Seleção do tipo de agente (Linux/DEB) e definição do endereço do servidor (**172.23.110.1**) e do nome do agente (**Mrodrigues**).*
 
 3.  Ainda no assistente, escolhi o grupo **Linux** (criado na secção anterior) e copiei os comandos apresentados para instalação e arranque do agente (ver Figura 20).
 
-![](images/image22.png)  
-<sub>**Figura 20 —** Comandos gerados pelo Wazuh Dashboard para instalação do agente, já com o grupo **Linux** e o servidor **172.23.110.1**.</sub>
+![](images/image22.png)
+*Figura 20 — Comandos gerados pelo Wazuh Dashboard para instalação do agente, já com o grupo **Linux** e o servidor **172.23.110.1**.*
 
 4.  Na máquina Debian **Mrodrigues**, colei e executei os comandos fornecidos pelo Dashboard: primeiro descarreguei e instalei o pacote .deb, e depois ativei/iniciei o serviço wazuh-agent (ver Figura 21).
 
@@ -377,12 +377,12 @@ sudo systemctl start wazuh-agent
 
 
 ![](images/image23.png)
-<sub>**Figura 21 —** Execução dos comandos no Debian: download e instalação do pacote do Wazuh Agent e ativação/arranque do serviço wazuh-agent.</sub>
+*Figura 21 — Execução dos comandos no Debian: download e instalação do pacote do Wazuh Agent e ativação/arranque do serviço wazuh-agent.*
 
 5.  Voltei ao Wazuh Dashboard e confirmei que o agente **Mrodrigues** ficou registado com o IP **172.23.110.2**, no grupo **Linux**, e com estado **active** (ver Figura 22).
 
-![](images/image24.png)  
-<sub>**Figura 22 —** Agente **Mrodrigues** visível na lista de *Endpoints/Agents*, associado ao grupo **Linux** e com estado **active**.</sub>
+![](images/image24.png)
+*Figura 22 — Agente **Mrodrigues** visível na lista de *Endpoints/Agents*, associado ao grupo **Linux** e com estado **active**.*
 
 **Resultado esperado:**  
 No final desta etapa, a máquina **Debian (Mrodrigues)** fica com o **Wazuh Agent instalado e em execução**, registado no Wazuh Server (**172.23.110.1**) e corretamente associado ao grupo **Linux**, aparecendo no Dashboard com estado **ativo**.
@@ -396,22 +396,22 @@ Nesta etapa instalei o Wazuh Agent na máquina **Rocky Linux (hostname: MR)**, r
 1.  No Wazuh Dashboard, na lista de agentes (*Endpoints/Agents*), cliquei em **Deploy new agent** para iniciar a adição de mais um endpoint (ver Figura 23).
 
 ![](images/image25.png)
-<sub>**Figura 23 —** Lista de agentes no Wazuh Dashboard com a opção **Deploy new agent** para adicionar um novo agente.</sub>
+*Figura 23 — Lista de agentes no Wazuh Dashboard com a opção **Deploy new agent** para adicionar um novo agente.*
 
 2.  No assistente, selecionei **Linux (RPM amd64)**, confirmei o **Server address = 172.23.110.1** e defini o nome do agente como **MR** (ver Figura 24).
 
 ![](images/image26.png)
-<sub>**Figura 24 —** Seleção do pacote **Linux (RPM)**, definição do servidor (**172.23.110.1**) e nome do agente (**MR**) no assistente.</sub>
+*Figura 24 — Seleção do pacote **Linux (RPM)**, definição do servidor (**172.23.110.1**) e nome do agente (**MR**) no assistente.*
 
 3.  Ainda no assistente, escolhi o grupo **Linux** e copiei os comandos apresentados para instalação e arranque do agente (ver Figura 25).
 
 ![](images/image27.png)
-<sub>**Figura 25 —** Comandos gerados pelo Dashboard para instalação do agente **MR** com grupo **Linux** e servidor **172.23.110.1**.</sub>
+*Figura 25 — Comandos gerados pelo Dashboard para instalação do agente **MR** com grupo **Linux** e servidor **172.23.110.1**.*
 
 4.  A partir do Kali, liguei-me por **SSH** à máquina Rocky (**172.23.110.3**) para executar os comandos diretamente no endpoint (ver Figura 26).
 
 ![](images/image28.png)
-<sub>**Figura 26 —** Acesso por SSH a partir do Kali para a máquina Rocky **MR (172.23.110.3)**.</sub>
+*Figura 26 — Acesso por SSH a partir do Kali para a máquina Rocky **MR (172.23.110.3)**.*
 
 5.  Na máquina Rocky, colei e executei os comandos fornecidos pelo Dashboard: primeiro descarreguei e instalei o pacote .rpm e depois ativei/iniciei o serviço wazuh-agent (ver Figura 27).
 
@@ -426,12 +426,12 @@ sudo systemctl start wazuh-agent
 
 
 ![](images/image29.png)
-<sub>**Figura 27 —** Execução dos comandos no Rocky: instalação do pacote do Wazuh Agent e ativação/arranque do serviço wazuh-agent.</sub>
+*Figura 27 — Execução dos comandos no Rocky: instalação do pacote do Wazuh Agent e ativação/arranque do serviço wazuh-agent.*
 
 6.  Voltei ao Wazuh Dashboard e confirmei que o agente **MR** ficou registado com o IP **172.23.110.3**, associado ao grupo **Linux**, e com estado **active** (ver Figura 28).
 
 ![](images/image30.png)
-<sub>**Figura 28 —** Lista de agentes no Dashboard com **Mrodrigues (Debian)** e **MR (Rocky)** registados e com estado **active**.</sub>
+*Figura 28 — Lista de agentes no Dashboard com **Mrodrigues (Debian)** e **MR (Rocky)** registados e com estado **active**.*
 
 **Resultado:**
 
@@ -446,12 +446,12 @@ Nesta etapa instalei o **Wazuh Agent** na máquina **Windows 10 (hostname: Marci
 1.  No Wazuh Dashboard, iniciei a instalação de um novo agente e selecionei a opção **Windows (MSI 32/64 bits)**. Confirmei também o **Server address = 172.23.110.1** e defini o nome do agente como **MarcioRodrigues** (ver Figura 29).
 
 ![](images/image31.png)
-<sub>**Figura 29 —** Assistente *Deploy new agent*: seleção de **Windows (MSI)**, definição do servidor **172.23.110.1** e nome do agente **MarcioRodrigues**.</sub>
+*Figura 29 — Assistente *Deploy new agent*: seleção de **Windows (MSI)**, definição do servidor **172.23.110.1** e nome do agente **MarcioRodrigues**.*
 
 2.  Ainda no assistente, atribuí o grupo **Windows** e copiei os comandos apresentados para instalação do agente via **PowerShell** (ver Figura 30).
 
 ![](images/image32.png)
-<sub>**Figura 30 —** Comandos gerados pelo Dashboard para instalação do agente Windows com o grupo **Windows** e servidor **172.23.110.1**.</sub>
+*Figura 30 — Comandos gerados pelo Dashboard para instalação do agente Windows com o grupo **Windows** e servidor **172.23.110.1**.*
 
 3.  Na máquina Windows 10, abri o **Windows PowerShell como Administrador**, colei e executei os comandos fornecidos pelo Dashboard para descarregar e instalar o agente, e em seguida iniciei o serviço do Wazuh (ver Figura 31).
 
@@ -470,12 +470,12 @@ NET START Wazuh
 
 
 ![](images/image33.png)
-<sub>**Figura 31 —** Execução dos comandos no PowerShell: instalação do Wazuh Agent e arranque do serviço **Wazuh** com sucesso.</sub>
+*Figura 31 — Execução dos comandos no PowerShell: instalação do Wazuh Agent e arranque do serviço **Wazuh** com sucesso.*
 
 4.  Voltei ao Wazuh Dashboard e confirmei que o agente **MarcioRodrigues** ficou registado com o IP interno **172.23.110.4**, associado ao grupo **Windows**, e com estado **active** (ver Figura 32).
 
 ![](images/image34.png)
-<sub>**Figura 32 —** Lista de agentes no Dashboard com o agente **MarcioRodrigues (Windows 10)** registado, no grupo **Windows**, com estado **active**.</sub>
+*Figura 32 — Lista de agentes no Dashboard com o agente **MarcioRodrigues (Windows 10)** registado, no grupo **Windows**, com estado **active**.*
 
 **Resultado:**
 
@@ -520,12 +520,12 @@ sudo systemctl restart auditd wazuh-agent
 1.  Na máquina **Debian (Mrodrigues)** instalei os pacotes auditd e audispd-plugins, necessários para suporte ao *whodata* (ver Figura 33).
 
 ![](images/image35.png)
-<sub>**Figura 33 —** Instalação de auditd e audispd-plugins no Debian.</sub>
+*Figura 33 — Instalação de auditd e audispd-plugins no Debian.*
 
 2.  No final, reiniciei o serviço auditd e o serviço wazuh-agent para garantir que o agente passa a conseguir usar o Audit (ver Figura 34).
 
 ![](images/image36.png)
-<sub>**Figura 34 —** Reinício dos serviços auditd e wazuh-agent após instalação no Debian.</sub>
+*Figura 34 — Reinício dos serviços auditd e wazuh-agent após instalação no Debian.*
 
 **Resultado esperado:**
 
@@ -548,12 +548,12 @@ sudo dnf install -y audit-rules
 1.  Acedi à máquina **Rocky (MR)** (via SSH a partir do Kali) e instalei audit e audispd-plugins (ver Figura 35).
 
 ![](images/image37.png)
-<sub>**Figura 35 —** Instalação de audit e audispd-plugins no Rocky.</sub>
+*Figura 35 — Instalação de audit e audispd-plugins no Rocky.*
 
 2.  Instalei também o pacote audit-rules, necessário para disponibilizar regras base do audit no sistema (ver Figura 36).
 
 ![](images/image38.png)
-<sub>**Figura 36 —** Instalação de audit-rules no Rocky.</sub>
+*Figura 36 — Instalação de audit-rules no Rocky.*
 
 3.  Ao tentar reiniciar manualmente o serviço auditd, obtive o erro **“Operation refused”** (o serviço estava configurado para recusar start/stop manual). Para resolver, editei o serviço com systemctl edit e apliquei um *override* para permitir o restart manual; de seguida reiniciei auditd e o wazuh-agent (ver Figuras 37 e 38).
 
@@ -575,10 +575,10 @@ RefuseManualStart=no
 RefuseManualStop=no
 
 ![](images/image39.png)
-<sub>**Figura 37 —** Erro ao reiniciar auditd (“Operation refused”) e execução de systemctl edit auditd.service, seguido do reinício de auditd e wazuh-agent com sucesso .</sub>
+*Figura 37 — Erro ao reiniciar auditd (“Operation refused”) e execução de systemctl edit auditd.service, seguido do reinício de auditd e wazuh-agent com sucesso .*
 
 ![](images/image40.png)
-<sub>**Figura 38 —** Ficheiro *override.conf* do auditd.service com RefuseManualStart=no e RefuseManualStop=no para permitir reinícios manuais.</sub>
+*Figura 38 — Ficheiro *override.conf* do auditd.service com RefuseManualStart=no e RefuseManualStop=no para permitir reinícios manuais.*
 
 **Resultado esperado:**
 
@@ -591,12 +591,12 @@ O Audit fica instalado no Rocky e o auditd fica funcional, permitindo que o Wazu
 1.  Na máquina Windows, abri a janela **Run** e executei gpedit.msc para aceder ao **Local Group Policy Editor** (ver Figura 39).
 
 ![](images/image41.png)
-<sub>**Figura 39 —** Abertura do editor de políticas locais através do comando gpedit.msc.</sub>
+*Figura 39 — Abertura do editor de políticas locais através do comando gpedit.msc.*
 
 2.  No **Local Group Policy Editor**, naveguei até às políticas de auditoria avançada e confirmei/ativei categorias relevantes de auditoria para monitorização de acessos a objetos (FIM), garantindo que o Windows gera eventos necessários para o agente (ver Figura 40).
 
 ![](images/image42.png)
-<sub>**Figura 40 —** Políticas de auditoria avançada no Windows (Object Access), com auditoria ativa para subcategorias relevantes.</sub>
+*Figura 40 — Políticas de auditoria avançada no Windows (Object Access), com auditoria ativa para subcategorias relevantes.*
 
 3.  Após a alteração das políticas, reiniciei o serviço do agente Wazuh no Windows para aplicar de imediato as novas definições (ver Figura 41).
 
@@ -605,12 +605,12 @@ O Audit fica instalado no Rocky e o auditd fica funcional, permitindo que o Wazu
 Restart-Service -Name wazuh
 
 ![](images/image43.png)
-<sub>**Figura 41 —** Reinício do serviço do agente Wazuh via PowerShell (Restart-Service -Name wazuh).</sub>
+*Figura 41 — Reinício do serviço do agente Wazuh via PowerShell (Restart-Service -Name wazuh).*
 
 4.  Por fim, criei/validei a existência de **dois utilizadores locais** (conforme pedido no enunciado) para garantir que o FIM vai produzir resultados consistentes por utilizador na pasta C:\Users\username\Documents (ver Figura 42).
 
 ![](images/image44.png)
-<sub>**Figura 42 —** Pasta C:\Users\\ com múltiplos utilizadores locais (ex.: bacalhau e Formando), para demonstração do FIM por utilizador.</sub>
+*Figura 42 — Pasta C:\Users\\ com múltiplos utilizadores locais (ex.: bacalhau e Formando), para demonstração do FIM por utilizador.*
 
 **Resultado esperado:**
 
@@ -625,7 +625,7 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 1.  No dashboard, acedi a **Agents management → Groups** e selecionei a opção de **editar a configuração do grupo** (ver Figura 25).
 
 ![](images/image45.png)
-<sub>**Figura 25 —** Acesso aos grupos e opção *Edit group configuration* dos Linux.</sub>
+*Figura 25 — Acesso aos grupos e opção *Edit group configuration* dos Linux.*
 
 2.  No grupo **Linux**, configurei o syscheck com **whodata** e report_changes, aplicando diretórios diferentes por agente name (conforme o enunciado):
 
@@ -658,12 +658,12 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
 
 ![](images/image46.png)
-<sub>**Figura 26 —** agent.conf do grupo Linux com FIM (whodata="yes" + provider audit) e diretórios por agente.</sub>
+*Figura 26 — agent.conf do grupo Linux com FIM (whodata="yes" + provider audit) e diretórios por agente.*
 
 3.  Depois parti para a configuração do grupo Windows (ver Figura 27).
 
 ![](images/image47.png)
-<sub>**Figura 27 —** Acesso aos grupos e opção *Edit group configuration* do Windows.</sub>
+*Figura 27 — Acesso aos grupos e opção *Edit group configuration* do Windows.*
 
 4.  No grupo **Windows**, editei a configuração e defini a monitorização para todos os utilizadores locais com wildcard (ver Figura 28).
 
@@ -677,7 +677,7 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
 
 ![](images/image48.png)
-<sub>**Figura 28 —** agent.conf do grupo Windows com FIM em C:\Users\\\Documents.</sub>
+*Figura 28 — agent.conf do grupo Windows com FIM em C:\Users\\\Documents.*
 
 **Resultado esperado:**
 
@@ -711,10 +711,10 @@ rm ficheiro.txt
 
 
 ![](images/image49.png)
-<sub>**Figura 29 —** Criação, edição e remoção do ficheiro no Debian (diretório monitorizado).</sub>
+*Figura 29 — Criação, edição e remoção do ficheiro no Debian (diretório monitorizado).*
 
 ![](images/image50.png)
-<sub>**Figura 30 —** Conteúdo inserido no ficheiro.txt durante a edição.</sub>
+*Figura 30 — Conteúdo inserido no ficheiro.txt durante a edição.*
 
 2.  **Verificação no Wazuh Dashboard** (ver Figura 31).
 
@@ -727,7 +727,7 @@ rm ficheiro.txt
   - **deleted** (ficheiro removido)
 
 ![](images/image51.png)
-<sub>**Figura 31 —** Eventos FIM no dashboard para Mrodrigues (Debian).</sub>
+*Figura 31 — Eventos FIM no dashboard para Mrodrigues (Debian).*
 
 3.  Abri o detalhe do evento de criação e visualizei campos do whodata, que permitem provar que o FIM funcionou incluindo (ver Figura 32).
 
@@ -740,17 +740,17 @@ rm ficheiro.txt
     - Path que foi monitorizado (/home/formando/Downloads/ficheiro.txt).
 
 ![](images/image52.png)
-<sub>**Figura 32 —** Detalhe do evento com utilizador/processo e path.</sub>
+*Figura 32 — Detalhe do evento com utilizador/processo e path.*
 
 4.  Confirmei também o conteúdo/diff e alterações de hash no alerta de checksum changed (ver Figura 33).
 
 ![](images/image53.png)
-<sub>**Figura 33 —** Diff/conteúdo alterado e hashes após modificação.</sub>
+*Figura 33 — Diff/conteúdo alterado e hashes após modificação.*
 
 5.  Por fim, validei o registo do evento de eliminação (“File deleted”) no detalhe do alerta (ver Figura 34).
 
 ![](images/image54.png)
-<sub>**Figura 34 —** Detalhe do alerta com “File deleted”.</sub>
+*Figura 34 — Detalhe do alerta com “File deleted”.*
 
 6.  Para fechar a prova, validei também diretamente pelo log do audit:
 
@@ -760,7 +760,7 @@ sudo tail -n 300 /var/log/audit/audit.log \| grep ficheiro
 
 
 ![](images/image55.png)
-<sub>**Figura 35 —** Logs do audit, onde aparecem entradas associadas ao ficheiro.txt, incluindo ações como CREATE, NORMAL (edição) e DELETE.</sub>
+*Figura 35 — Logs do audit, onde aparecem entradas associadas ao ficheiro.txt, incluindo ações como CREATE, NORMAL (edição) e DELETE.*
 
 **Resultado e conclusão Debian:**
 
@@ -787,27 +787,27 @@ sudo tail -n 400 /var/log/audit/audit.log \| grep ficheiroRocky
 
 
 ![](images/image56.png)
-<sub>**Figura 36** — Comandos executados no Rocky e evidência no audit.log (CREATE/NORMAL/DELETE) para ficheiroRocky.txt.</sub>
+*Figura 36 — Comandos executados no Rocky e evidência no audit.log (CREATE/NORMAL/DELETE) para ficheiroRocky.txt.*
 
 2.  No Wazuh Dashboard, acedi a **File Integrity Monitoring → Events** e confirmei que surgiram os eventos para o agente **MR**.
 
 ![](images/image57.png)
-<sub>**Figura 37** — Lista de eventos FIM (added/modified/deleted) para /home/formando/ficheiroRocky.txt.</sub>
+*Figura 37 — Lista de eventos FIM (added/modified/deleted) para /home/formando/ficheiroRocky.txt.*
 
 3.  Abri o detalhe do evento de criação (**added**) e comprovei o caminho do ficheiro e a informação do evento.
 
 ![](images/image58.png)
-<sub>**Figura 38** — Detalhe do evento “added” com syscheck.path e metadados do alerta.</sub>
+*Figura 38 — Detalhe do evento “added” com syscheck.path e metadados do alerta.*
 
 4.  No evento de modificação (**modified**), confirmei a informação registada pelo syscheck/whodata e pelo wazuh (incluindo utilizador/processo e o que foi modificado).
 
 ![](images/image59.png)
-<sub>**Figura 39** — Detalhe do evento “modified”.</sub>
+*Figura 39 — Detalhe do evento “modified”.*
 
 5.  Por fim, validei o evento de eliminação (**deleted**) no detalhe do alerta.
 
 ![](images/image60.png)
-<sub>**Figura 40** — Detalhe do evento “deleted” (“File deleted”) para /home/formando/ficheiroRocky.txt.</sub>
+*Figura 40 — Detalhe do evento “deleted” (“File deleted”) para /home/formando/ficheiroRocky.txt.*
 
 **Resultado e Conclusão Rocky:**
 
@@ -824,57 +824,57 @@ Criação de dois ficheiros para **2 utilizadores locais diferentes**, edição 
 1.  No Windows, criei e editei um ficheiro no diretório monitorizado do utilizador **Formando** (**C:\Users\Formando\Documents**), usando o Notepad.
 
 ![](images/image61.png)
-<sub>**Figura 41 —** Criação/edição do ficheiro ficheiroWin.txt no perfil do utilizador Formando.</sub>
+*Figura 41 — Criação/edição do ficheiro ficheiroWin.txt no perfil do utilizador Formando.*
 
 2.  Repeti o mesmo procedimento para o utilizador **bacalhau** (**C:\Users\bacalhau\Documents**), garantindo a demonstração para dois utilizadores locais distintos (como pedido no enunciado).
 
 ![](images/image62.png)
-<sub>**Figura 42 —** Criação/edição do ficheiro ficheiroBacalhau.txt no perfil do utilizador bacalhau.</sub>
+*Figura 42 — Criação/edição do ficheiro ficheiroBacalhau.txt no perfil do utilizador bacalhau.*
 
 3.  No Wazuh Dashboard (File Integrity Monitoring → Events), confirmei que surgiram **6 eventos**, correspondentes a **added/modified/deleted** para cada um dos ficheiros (Formando e bacalhau).
 
 ![](images/image63.png)
-<sub>**Figura 43 —** Eventos FIM no dashboard para o agente Windows (dois utilizadores, dois ficheiros).</sub>
+*Figura 43 — Eventos FIM no dashboard para o agente Windows (dois utilizadores, dois ficheiros).*
 
 4.  Validei o evento **added** do ficheiro do utilizador **Formando**, confirmando o caminho **C:\Users\Formando\Documents\ficheiroWin.txt**.
 
 ![](images/image64.png)
-<sub>**Figura 44 —** Detalhe do evento “File added” (ficheiroWin.txt).</sub>
+*Figura 44 — Detalhe do evento “File added” (ficheiroWin.txt).*
 
 5.  Validei o evento **modified** do ficheiro do utilizador **Formando**, confirmando o **diff/conteúdo** e a alteração de **hash/checksum**.
 
 ![](images/image65.png)
-<sub>**Figura 45 —** Detalhe do evento “Integrity checksum changed” (diff e hashes) para ficheiroWin.txt.</sub>
+*Figura 45 — Detalhe do evento “Integrity checksum changed” (diff e hashes) para ficheiroWin.txt.*
 
 6.  Validei o evento **deleted** do ficheiro do utilizador **Formando**, confirmando a eliminação (ex.: comando **del**).
 
 ![](images/image66.png)
-<sub>**Figura 46 —** Detalhe do evento “File deleted” para ficheiroWin.txt.</sub>
+*Figura 46 — Detalhe do evento “File deleted” para ficheiroWin.txt.*
 
 7.  Validei o evento **added** do ficheiro do utilizador **bacalhau**, confirmando o caminho **C:\Users\bacalhau\Documents\ficheiroBacalhau.txt**.
 
 ![](images/image67.png)
-<sub>**Figura 47 —** Detalhe do evento “File added” para ficheiroBacalhau.txt.</sub>
+*Figura 47 — Detalhe do evento “File added” para ficheiroBacalhau.txt.*
 
 8.  Validei o evento **modified** do ficheiro do utilizador **bacalhau**, confirmando a alteração (checksum/hashes e evidência no detalhe do evento).
 
 ![](images/image68.png)
-<sub>**Figura 48 —** Detalhe do evento “Integrity checksum changed” para ficheiroBacalhau.txt.</sub>
+*Figura 48 — Detalhe do evento “Integrity checksum changed” para ficheiroBacalhau.txt.*
 
 9.  Validei o evento **deleted** do ficheiro do utilizador **bacalhau**, confirmando a remoção do ficheiro monitorizado.
 
 ![](images/image69.png)
-<sub>**Figura 49 —** Detalhe do evento “File deleted” para ficheiroBacalhau.txt.</sub>
+*Figura 49 — Detalhe do evento “File deleted” para ficheiroBacalhau.txt.*
 
 10. Para validar a origem dos eventos diretamente no Windows, utilizei o **Event Viewer** em *Windows Logs → Security*, onde foram selecionados os eventos relevantes (associados a auditoria de acesso a objetos/ficheiros, como os IDs **4663** e **4659**). De seguida, estes eventos foram **isolados** e **exportados** através da opção **“Save Selected Events…”**, guardando um ficheiro l**og.evtx** com apenas os registos necessários para análise.
 
 ![](images/image70.png)
-<sub>**Figura 50** — Event Viewer (Security): seleção de eventos e exportação via “Save Selected Events…”.</sub>
+*Figura 50 — Event Viewer (Security): seleção de eventos e exportação via “Save Selected Events…”.*
 
 11. Após a exportação, foi confirmada a existência dos eventos nos **Saved Logs**, permitindo validar em detalhe o conteúdo do evento, nomeadamente o **Object Name** (caminho completo do ficheiro monitorizado), comprovando que os registos correspondem às ações realizadas nos ficheiros dentro de **C:\Users\<utilizador\>\Documents**.
 
 ![](images/image71.png)
-<sub>**Figura 51** — Saved Logs: detalhe do evento com o caminho do ficheiro (Object Name) na pasta Documents do utilizador.</sub>
+*Figura 51 — Saved Logs: detalhe do evento com o caminho do ficheiro (Object Name) na pasta Documents do utilizador.*
 
 12. Por fim, foi utilizado **PowerShell** para analisar o ficheiro **.evtx** exportado, através do comando **Get-WinEvent**, permitindo visualizar o detalhe dos eventos e respetivas ações, incluindo permissões/operações como **WriteData (or AddFile)** (edição/escrita) e **DELETE** (eliminação), confirmando tecnicamente as operações executadas durante o teste.
 
@@ -886,10 +886,10 @@ Get-WinEvent -Path "C:\Users\Formando\Desktop\logs.evtx" \| Format-List TimeCrea
 
 
 ![](images/image72.png)
-<sub>**Figura 52** — PowerShell (Get-WinEvent): detalhe do evento com ação **DELETE** e **WriteData/AddFile** (ex.: ficheiroBacalhau.txt).</sub>
+*Figura 52 — PowerShell (Get-WinEvent): detalhe do evento com ação **DELETE** e **WriteData/AddFile** (ex.: ficheiroBacalhau.txt).*
 
-![](images/image73.png)  
-<sub>**Figura 53** — PowerShell (Get-WinEvent): detalhe do evento com ação **DELETE** e **WriteData/AddFile** (ex.: ficheiroWin.txt).</sub>
+![](images/image73.png)
+*Figura 53 — PowerShell (Get-WinEvent): detalhe do evento com ação **DELETE** e **WriteData/AddFile** (ex.: ficheiroWin.txt).*
 
 **Resultados e conclusão Windows:**
 
@@ -979,24 +979,24 @@ Para suportar o fluxo de deteção e resposta associado ao VirusTotal, foram cri
 1.  Acedeu-se ao menu **Server management → Rules**.
 
 ![](images/image74.png)
-<sub>**Figura 54** – Acesso ao menu *Rules* no Wazuh.</sub>
+*Figura 54 – Acesso ao menu *Rules* no Wazuh.*
 
 2.  Na listagem de regras, foi selecionada a opção **Manage rules files** para gerir os ficheiros de regras.
 
 ![](images/image75.png)
-<sub>**Figura 55** – Opção *Manage rules files*.</sub>
+*Figura 55 – Opção *Manage rules files*.*
 
 3.  Foi localizado o ficheiro **local_rules.xml**, usado para regras personalizadas.
 
 ![](images/image76.png)
-<sub>**Figura 56** – Pesquisa pelo ficheiro local_rules.xml e botão para edição.</sub>
+*Figura 56 – Pesquisa pelo ficheiro local_rules.xml e botão para edição.*
 
 4.  No editor do **local_rules.xml** foram adicionadas regras dedicadas ao contexto **virustotal**, distinguindo sucesso/erro na remoção.
 
 **Nota operacional:** após gravar, foi executado **Reload** para aplicar as alterações às regras (sem necessidade de reiniciar manualmente via CLI quando a interface disponibiliza o reload).
 
 ![](images/image77.png)
-<sub>**Figura 57** – Edição do *local_rules.xml* com regras personalizadas e opção *Reload*.</sub>
+*Figura 57 – Edição do *local_rules.xml* com regras personalizadas e opção *Reload*.*
 
 **Excerto das regras adicionadas (local_rules.xml):**
 
@@ -1031,7 +1031,7 @@ Em seguida foi configurada a integração com o VirusTotal e a **Active Response
 5.  Foi editado o ficheiro /var/ossec/etc/ossec.conf, adicionando os comandos de resposta ativa para Linux e Windows e as respetivas secções \<active-response\>.
 
 ![](images/image78.png)
-<sub>**Figura 58** – Configuração de comandos e *active-response* no ossec.conf.</sub>
+*Figura 58 – Configuração de comandos e *active-response* no ossec.conf.*
 
 **Excerto das Configurações:**
 
@@ -1074,10 +1074,10 @@ Como nota, a regra 87105 gera um alerta crítico (level 12) quando, a partir da 
 6.  Foi então configurada a **integração do VirusTotal**, incluindo a **API key(escondida por motivos de segurança)** e o grupo associado (syscheck), garantindo que os alertas são emitidos em formato apropriado para consumo/correlação. É necessário registo no site do Virustotal e aceder a parte do site que mostra a API key como mostra a imagem 59.
 
 ![](images/image79.png)
-<sub>**Figura 59 –** Onde aceder no site do Virustotal para obter a API key.</sub>
+*Figura 59 – Onde aceder no site do Virustotal para obter a API key.*
 
 ![](images/image80.png)
-<sub>**Figura 60** – Integração VirusTotal no ossec.conf com API key.</sub>
+*Figura 60 – Integração VirusTotal no ossec.conf com API key.*
 
 **Excerto (integração VirusTotal):**
 
@@ -1101,7 +1101,7 @@ sudo systemctl restart wazuh-manager
 
 
 ![](images/image81.png)
-<sub>**Figura 61** – Reinício do serviço wazuh-manager.</sub>
+*Figura 61 – Reinício do serviço wazuh-manager.*
 
 **Resumo do workflow:**
 
@@ -1154,7 +1154,7 @@ Para permitir o correto processamento das respostas em formato JSON devolvidas p
 Esta ferramenta é essencial, pois permite extrair campos específicos do JSON recebido pelo Wazuh, nomeadamente o caminho do ficheiro identificado como malicioso.
 
 ![](images/image82.png)
-<sub>**Figura 62 –** Instalação do jq no Debian após atualização dos repositórios (apt update e apt install jq -y).</sub>
+*Figura 62 – Instalação do jq no Debian após atualização dos repositórios (apt update e apt install jq -y).*
 
 ### 5.3.2 Criação do script para Active Response
 
@@ -1163,7 +1163,7 @@ Após a instalação do jq, foi criado o script responsável pela remoção auto
 <https://documentation.wazuh.com/current/proof-of-concept-guide/detect-remove-malware-virustotal.html#configuration-for-the-ubuntu-endpoint>
 
 ![](images/image83.png)
-<sub>**Figura 63 –** Conteúdo do script /var/ossec/active-response/bin/remove-threat.sh</sub>
+*Figura 63 – Conteúdo do script /var/ossec/active-response/bin/remove-threat.sh*
 
 Após a criação do script, foram aplicadas permissões e ownership adequados e reiniciado o serviço do agente para aplicar as alterações, garantindo que este pode ser executado pelo serviço do Wazuh.
 
@@ -1177,12 +1177,12 @@ systemctl restart wazuh-agent
 
 
 ![](images/image84.png)
-<sub>**Figura 64 –** Aplicação de permissões/owner ao remove-threat.sh e reinício do serviço wazuh-agent.</sub>
+*Figura 64 – Aplicação de permissões/owner ao remove-threat.sh e reinício do serviço wazuh-agent.*
 
 De seguida foi confirmada a existência do script e as permissões no diretório dos active-responses/bin.
 
 ![](images/image85.png)
-<sub>**Figura 65 –** Validação com ls -al /var/ossec/active-response/bin confirmando o remove-threat.sh com permissões e owner definidos.</sub>
+*Figura 65 – Validação com ls -al /var/ossec/active-response/bin confirmando o remove-threat.sh com permissões e owner definidos.*
 
 ### 5.3.3 Testes para prova
 
@@ -1195,22 +1195,22 @@ Para simular um ficheiro malicioso foi descarregado o ficheiro de teste **EICAR*
 1.  Download do ficheiro Eicar.com
 
 ![](images/image86.png)
-<sub>**Figura 66 –** Download do eicar.com para /home/formando/Downloads e validação inicial local via logs (criação e eliminação do ficheiro).</sub>
+*Figura 66 – Download do eicar.com para /home/formando/Downloads e validação inicial local via logs (criação e eliminação do ficheiro).*
 
 2.  No Wazuh (**Threat Hunting -\> Events**), selecionando o agente Debian é possível observar a sequência de eventos: alerta do VirusTotal a indicar deteção por múltiplos engines e o registo de execução do Active Response com remoção do ficheiro.
 
 ![](images/image87.png)
-<sub>**Figura 67 –** Eventos no Wazuh a indicar: alerta VirusTotal (deteção) + execução do Active Response remove-threat.sh + evento “File deleted”.</sub>
+*Figura 67 – Eventos no Wazuh a indicar: alerta VirusTotal (deteção) + execução do Active Response remove-threat.sh + evento “File deleted”.*
 
 3.  Ao abrir o detalhe do alerta do VirusTotal, confirma-se que o ficheiro foi classificado como malicioso e é apresentado o total de deteções e os metadados relevantes (hashes/permalink/origem).
 
 ![](images/image88.png)
-<sub>**Figura 68 –** Detalhe do alerta VirusTotal no Wazuh com indicação de “malicious” e número de positivos, incluindo o caminho do ficheiro analisado.</sub>
+*Figura 68 – Detalhe do alerta VirusTotal no Wazuh com indicação de “malicious” e número de positivos, incluindo o caminho do ficheiro analisado.*
 
 4.  Também é possível validar no detalhe do evento que o **programa executado** foi o script de Active Response e que o evento ficou associado ao log de active responses.
 
 ![](images/image89.png)
-<sub>**Figura 69 –** Detalhe do evento mostrando que active-response/bin/remove-threat.sh foi executado.</sub>
+*Figura 69 – Detalhe do evento mostrando que active-response/bin/remove-threat.sh foi executado.*
 
 5.  Por fim, foi feita a correlação adicional no Debian com pesquisa direta por eventos do ficheiro, mostrando que a criação/uso e a remoção do eicar.com foram realizadas muito próximos da hora, minuto e segundo dos eventos mostrados no wazuh, reforçando assim a prova do que aconteceu.
 
@@ -1222,7 +1222,7 @@ sudo ausearch -f eicar.com
 Procura nos logs do **auditd,** eventos relacionados ao ficheiro **eicar.com** (-f filtra por ficheiro).
 
 ![](images/image90.png)
-<sub>**Figura 70 –** Correlação no Debian com ausearch -f eicar.com, evidenciando os eventos associados ao ficheiro e a sua remoção.</sub>
+*Figura 70 – Correlação no Debian com ausearch -f eicar.com, evidenciando os eventos associados ao ficheiro e a sua remoção.*
 
 De seguida mostrarei o mesmo para o Rocky.
 
@@ -1253,10 +1253,10 @@ sudo chown root:wazuh /var/ossec/active-response/bin/remove-threat.sh
 
 
 ![](images/image91.png)
-<sub>**Figura 71 –** Validação do jq (já instalado) e aplicação de permissões e owner ao script /var/ossec/active-response/bin/remove-threat.sh.</sub>
+*Figura 71 – Validação do jq (já instalado) e aplicação de permissões e owner ao script /var/ossec/active-response/bin/remove-threat.sh.*
 
 ![](images/image92.png)
-<sub>**Figura 72 –** Rocky (MR): conteúdo do script /var/ossec/active-response/bin/remove-threat.sh.</sub>
+*Figura 72 – Rocky (MR): conteúdo do script /var/ossec/active-response/bin/remove-threat.sh.*
 
 ### 5.4.2 Teste para prova
 
@@ -1279,7 +1279,7 @@ sudo ausearch -f eicar.com
 O ausearch permite evidenciar os eventos do ficheiro com **timestamps** e as operações **CREATE** e **DELETE**, demonstrando localmente que o ficheiro foi criado e removido (chave wazuh_fim).
 
 ![](images/image93.png)
-<sub>**Figura 73 –** Download do eicar.com para /home/formando e correlação local com ausearch -f eicar.com, evidenciando eventos de **CREATE** e **DELETE** (key wazuh_fim) e timestamps.</sub>
+*Figura 73 – Download do eicar.com para /home/formando e correlação local com ausearch -f eicar.com, evidenciando eventos de **CREATE** e **DELETE** (key wazuh_fim) e timestamps.*
 
 2.  **Validação no Wazuh (Threat Hunting → Events)**, filtrando o agente **MR**, observando a sequência de eventos:
 
@@ -1290,17 +1290,17 @@ O ausearch permite evidenciar os eventos do ficheiro com **timestamps** e as ope
     - e evento “**File deleted**”.
 
 ![](images/image94.png)
-<sub>**Figura 74 –** Eventos no Wazuh (MR) a indicar: alerta do VirusTotal + execução do Active Response remove-threat.sh + evento “File deleted”.</sub>
+*Figura 74 – Eventos no Wazuh (MR) a indicar: alerta do VirusTotal + execução do Active Response remove-threat.sh + evento “File deleted”.*
 
 3.  Ao abrir o **detalhe do alerta do VirusTotal**, confirma-se que o ficheiro foi classificado como malicioso e é apresentado o total de deteções e metadados relevantes (incluindo o caminho do ficheiro analisado em /home/formando/eicar.com).
 
 ![](images/image95.png)
-<sub>**Figura 75 –** Detalhe do alerta VirusTotal no Wazuh com indicação do ficheiro /home/formando/eicar.com e número de positivos (deteções).</sub>
+*Figura 75 – Detalhe do alerta VirusTotal no Wazuh com indicação do ficheiro /home/formando/eicar.com e número de positivos (deteções).*
 
 4.  Por fim, ao abrir o **detalhe do evento de Active Response**, confirma-se que o programa executado foi o script active-response/bin/remove-threat.sh, comprovando a execução e o registo da ação no endpoint.
 
 ![](images/image96.png)
-<sub>**Figura 76 –** Detalhe do evento de Active Response com data.parameters.program = active-response/bin/remove-threat.sh e referência ao log /var/ossec/logs/active-responses.log.</sub>
+*Figura 76 – Detalhe do evento de Active Response com data.parameters.program = active-response/bin/remove-threat.sh e referência ao log /var/ossec/logs/active-responses.log.*
 
 **Resultados e conclusão Rocky:**
 
@@ -1313,7 +1313,7 @@ Nesta secção é demonstrada a configuração e validação do **Active Respons
 De acordo com os requisitos do enunciado, foi necessário **alargar a monitorização do FIM no grupo Windows** (já configurada anteriormente) para incluir um novo diretório onde ocorre o cenário de teste (Downloads dos utilizadores). Para isso, foi adicionado o path C:\Users\\\Downloads\\ à configuração do grupo **Windows** no Wazuh.
 
 ![](images/image97.png)
-<sub>**Figura 77 –** Wazuh (Endpoint Groups → Windows): adição do novo path monitorizado pelo FIM (C:\Users\\\Downloads\\ na configuração agent.conf do grupo Windows.</sub>
+*Figura 77 – Wazuh (Endpoint Groups → Windows): adição do novo path monitorizado pelo FIM (C:\Users\\\Downloads\\ na configuração agent.conf do grupo Windows.*
 
 ### 5.5.1 Instalação de Python e criação do script
 
@@ -1328,10 +1328,10 @@ Para executar a remoção automática do ficheiro no Windows através de **Activ
 - instalação com permissões elevadas (admin), conforme necessário.
 
 ![](images/image98.png)
-<sub>**Figura 78 –** Windows: instalação do Python com as opções Add python.exe to PATH e Use admin privileges when installing py.exe selecionadas.</sub>
+*Figura 78 – Windows: instalação do Python com as opções Add python.exe to PATH e Use admin privileges when installing py.exe selecionadas.*
 
 ![](images/image99.png)
-<sub>**Figura 79 –** Windows: opções avançadas com **Install Python 3.14 for all users** selecionado (instalação para todos os utilizadores).</sub>
+*Figura 79 – Windows: opções avançadas com **Install Python 3.14 for all users** selecionado (instalação para todos os utilizadores).*
 
 2.  **Instalação do PyInstaller**
 
@@ -1345,7 +1345,7 @@ pip install pyinstaller
 
 
 ![](images/image100.png)
-<sub>**Figura 80 –** Windows PowerShell: instalação do **PyInstaller** via pip, concluída com sucesso.</sub>
+*Figura 80 – Windows PowerShell: instalação do **PyInstaller** via pip, concluída com sucesso.*
 
 3.  **Criação do script “remove-threat.py” (baseado na documentação oficial do Wazuh)**  
     O script foi obtido a partir do guia oficial do Wazuh (Proof of Concept) e copiado para o endpoint Windows para posterior compilação.
@@ -1355,7 +1355,7 @@ pip install pyinstaller
 <https://documentation.wazuh.com/current/proof-of-concept-guide/detect-remove-malware-virustotal.html#configuration-for-the-windows-endpoint>
 
 ![](images/image101.png)
-<sub>**Figura 81 –** Windows: criação/edição do script remove-threat.py (com definição do caminho do log em C:\Program Files (x86)\ossec-agent\active-response\active-responses.log).</sub>
+*Figura 81 – Windows: criação/edição do script remove-threat.py (com definição do caminho do log em C:\Program Files (x86)\ossec-agent\active-response\active-responses.log).*
 
 4.  **Compilação do script para executável e integração no Wazuh Agent**  
     O script foi compilado com o PyInstaller para gerar o executável **remove-threat.exe** e, de seguida, foi copiado para a pasta do Wazuh Agent destinada a **Active Response**. Por fim, foi reiniciado o serviço do agente para aplicar as alterações.
@@ -1371,10 +1371,10 @@ Get-Item "C:\Program Files (x86)\ossec-agent\active-response\bin\remove-threat.e
 Restart-Service -Name Wazuh
 
 ![](images/image102.png)
-<sub>**Figura 82 –** Windows PowerShell: compilação do script com pyinstaller -F, gerando o executável.</sub>
+*Figura 82 – Windows PowerShell: compilação do script com pyinstaller -F, gerando o executável.*
 
 ![](images/image103.png)
-<sub>**Figura 83 –** Validação do executável em dist, cópia para ...\active-response\bin\\ e reinício do serviço **Wazuh**.</sub>
+*Figura 83 – Validação do executável em dist, cópia para ...\active-response\bin\\ e reinício do serviço **Wazuh**.*
 
 ### 5.5.2 Testes para Prova
 
@@ -1383,7 +1383,7 @@ Para validar o funcionamento em ambiente Windows, foi realizado um teste control
 **Nota (para teste):** foi necessário desativar temporariamente a opção **Real-time protection** do Microsoft Defender, para permitir que o ficheiro EICAR seja descarregado para o diretório monitorizado, sem ser removido imediatamente pelo antivírus antes de o Wazuh processar os eventos.
 
 ![](images/image104.png)
-<sub>**Figura 84 –** Windows Security: desativação temporária do **Real-time protection** no Microsoft Defender.</sub>
+*Figura 84 – Windows Security: desativação temporária do **Real-time protection** no Microsoft Defender.*
 
 **Simulação de downloads por dois utilizadores locais:**
 
@@ -1406,7 +1406,7 @@ Invoke-WebRequest -Uri https://secure.eicar.org/eicar.com.txt -OutFile
 C:\Users\bacalhau\Downloads\eicar.txt
 
 ![](images/image105.png)
-<sub>**Figura 85 –** Download do EICAR para C:\Users\formando\Downloads\\ e C:\Users\bacalhau\Downloads\\</sub>
+*Figura 85 – Download do EICAR para C:\Users\formando\Downloads\\ e C:\Users\bacalhau\Downloads\\*
 
 **Validação no Wazuh e local**
 
@@ -1421,7 +1421,7 @@ No Wazuh, foi possível observar a sequência esperada:
 O Wazuh registou a remoção automática do ficheiro para ambos os caminhos (um para cada diretório do utilizador), comprovando o funcionamento do Active Response no endpoint Windows.
 
 ![](images/image106.png)
-<sub>**Figura 86 –** Eventos do agente Windows a evidenciar active response bem-sucedido, bem como os eventos de **File added** e **File deleted**.</sub>
+*Figura 86 – Eventos do agente Windows a evidenciar active response bem-sucedido, bem como os eventos de **File added** e **File deleted**.*
 
 Para reforçar a evidência, foi aberto o **Document Details** dos eventos de Active Response no Wazuh. Desta forma, fica comprovado qual o executável invocado e qual o caminho do ficheiro removido, para cada utilizador local.
 
@@ -1432,7 +1432,7 @@ No evento relativo ao utilizador **formando**, é possível observar:
 - rule.description com a indicação explícita da remoção do ficheiro em c:\users\formando\downloads\eicar.txt
 
 ![](images/image107.png)
-<sub>**Figura 87 –** Confirmação do programa executado active-response/bin/remove-threat.exe e descrição da remoção em c:\users\formando\downloads\eicar.txt.</sub>
+*Figura 87 – Confirmação do programa executado active-response/bin/remove-threat.exe e descrição da remoção em c:\users\formando\downloads\eicar.txt.*
 
 No evento relativo ao utilizador **bacalhau**, é possível observar:
 
@@ -1441,7 +1441,7 @@ No evento relativo ao utilizador **bacalhau**, é possível observar:
 - rule.description com a indicação explícita da remoção do ficheiro em c:\users\bacalhau\downloads\eicar.txt
 
 ![](images/image108.png)
-<sub>**Figura 88 –** Confirmação do programa executado active-response/bin/remove-threat.exe e descrição da remoção em c:\users\bacalhau\downloads\eicar.txt.</sub>
+*Figura 88 – Confirmação do programa executado active-response/bin/remove-threat.exe e descrição da remoção em c:\users\bacalhau\downloads\eicar.txt.*
 
 Além da evidência no Wazuh, foi também validado localmente no endpoint Windows através do **Event Viewer / Security log** (Microsoft-Windows-Security-Auditing). O objetivo foi confirmar, ao nível do sistema operativo, que:
 
@@ -1473,10 +1473,10 @@ No caso do utilizador **formando**, o mesmo comportamento foi confirmado:
 - Separadamente, o processo ...\WindowsPowerShell...\powershell.exe associado à escrita/criação do ficheiro durante o download.
 
 ![](images/image109.png)
-<sub>**Figura 89 –** Evidência local de eliminação do eicar.txt em C:\Users\Formando\Downloads\\ pelo processo remove-threat.exe e registo do powershell.exe associado ao download/criação.</sub>
+*Figura 89 – Evidência local de eliminação do eicar.txt em C:\Users\Formando\Downloads\\ pelo processo remove-threat.exe e registo do powershell.exe associado ao download/criação.*
 
 ![](images/image110.png)
-<sub>**Figura 90 –** Evidência local da eliminação do eicar.txt em C:\Users\bacalhau\Downloads\\ pelo processo remove-threat.exe e registo do powershell.exe associado ao download/criação.</sub>
+*Figura 90 – Evidência local da eliminação do eicar.txt em C:\Users\bacalhau\Downloads\\ pelo processo remove-threat.exe e registo do powershell.exe associado ao download/criação.*
 
 **Resultados e nova conclusão Windows**
 
@@ -1555,7 +1555,7 @@ Documentação: <https://documentation.wazuh.com/current/proof-of-concept-guide/
 
 
 ![](images/image111.png)
-<sub>**Figura 91 –** Integração do Suricata através da propagação da configuração para os endpoints no grupo Linux.</sub>
+*Figura 91 – Integração do Suricata através da propagação da configuração para os endpoints no grupo Linux.*
 
 ### 6.2.2 Instalação e Configuração Suricata no Debian
 
@@ -1574,7 +1574,7 @@ sudo apt update && sudo apt upgrade -y && sudo apt install suricata -y
 
 
 ![](images/image112.png)
-<sub>**Figura 92 –** Atualização do sistema e instalação do Suricata com apt (sudo apt update && sudo apt upgrade -y && sudo apt install suricata -y).</sub>
+*Figura 92 – Atualização do sistema e instalação do Suricata com apt (sudo apt update && sudo apt upgrade -y && sudo apt install suricata -y).*
 
 #### Atualização de regras (suricata-update)
 
@@ -1590,7 +1590,7 @@ sudo suricata-update
 Tomei nota do caminho onde são guardadas as rules, para confirmar depois no ficheiro de configuração **suricata.yaml.**
 
 ![](images/image113.png)
-<sub>**Figura 93 –** Execução do suricata-update com download de regras (Emerging Threats) e escrita do ficheiro suricata.rules.</sub>
+*Figura 93 – Execução do suricata-update com download de regras (Emerging Threats) e escrita do ficheiro suricata.rules.*
 
 #### Identificação da interface de rede e edição do ficheiro de configuração
 
@@ -1606,7 +1606,7 @@ sudo nano /etc/suricata/suricata.yaml
 
 
 ![](images/image114.png)
-<sub>**Figura 94 –** Identificação da interface ens37 (IP 172.23.110.2) e acesso ao ficheiro /etc/suricata/suricata.yaml.</sub>
+*Figura 94 – Identificação da interface ens37 (IP 172.23.110.2) e acesso ao ficheiro /etc/suricata/suricata.yaml.*
 
 **Ajuste das variáveis HOME_NET e EXTERNAL_NET**
 
@@ -1619,7 +1619,7 @@ Para aumentar a precisão, foi definido o **HOME_NET** como o IP do endpoint Deb
 - *EXTERNAL_NET: "any"*
 
 ![](images/image115.png)
-<sub>**Figura 95 –** Debian (suricata.yaml): configuração de HOME_NET com o IP do Debian (172.23.110.2) e EXTERNAL_NET como any.</sub>
+*Figura 95 – Debian (suricata.yaml): configuração de HOME_NET com o IP do Debian (172.23.110.2) e EXTERNAL_NET como any.*
 
 **Configuração do caminho e ficheiro de regras**
 
@@ -1634,7 +1634,7 @@ Foi confirmada a utilização do caminho padrão de regras do ficheiro **suricat
 > *suricata.rules*
 
 ![](images/image116.png)
-<sub>**Figura 96 –** Debian (suricata.yaml): definição do default-rule-path e do ficheiro de regras suricata.rules.</sub>
+*Figura 96 – Debian (suricata.yaml): definição do default-rule-path e do ficheiro de regras suricata.rules.*
 
 **Configuração da captura de tráfego (af-packet)**
 
@@ -1647,7 +1647,7 @@ Para garantir que o Suricata analise o tráfego na interface correta, foi defini
 > *- interface: ens37*
 
 ![](images/image117.png)
-<sub>**Figura 97 –** Debian (suricata.yaml): seleção da interface de captura ens37 no bloco af-packet.</sub>
+*Figura 97 – Debian (suricata.yaml): seleção da interface de captura ens37 no bloco af-packet.*
 
 **Reinício e validação do serviço**
 
@@ -1662,7 +1662,7 @@ sudo systemctl status suricata
 
 
 ![](images/image118.png)
-<sub>**Figura 98 –** Debian: reinício do serviço e validação do estado do suricata.service como **active (running)**.</sub>
+*Figura 98 – Debian: reinício do serviço e validação do estado do suricata.service como **active (running)**.*
 
 #### Teste rápido de funcionamento
 
@@ -1675,17 +1675,17 @@ Para comprovar que a configuração básica do Suricata funciona, foi realizado 
 (Debian) tail -3 /var/log/suricata/fast.log
 
 ![](images/image119.png)
-<sub>**Figura 99 –** Kali: teste de conectividade com ping para o Debian (172.23.110.2).</sub>
+*Figura 99 – Kali: teste de conectividade com ping para o Debian (172.23.110.2).*
 
 ![](images/image120.png)
-<sub>**Figura 100 –** Debian: validação local no fast.log com alertas gerados para ICMP</sub>
+*Figura 100 – Debian: validação local no fast.log com alertas gerados para ICMP*
 
 **Validação no Wazuh (Threat Hunting)**
 
 Por fim, foi confirmada a integração com o Wazuh, observando os eventos do agente Debian no **Threat Hunting**, já decodificados como alerta Suricata (Suricata: Alert - GPL ICMP PING \*NIX) com **rule.id 86601**.
 
 ![](images/image121.png)
-<sub>**Figura 101 –** Wazuh (Threat Hunting): eventos Suricata recebidos do agente Debian (rule.id **86601**) confirmando a ingestão e descodificação dos alertas vindos do Suricata.</sub>
+*Figura 101 – Wazuh (Threat Hunting): eventos Suricata recebidos do agente Debian (rule.id **86601**) confirmando a ingestão e descodificação dos alertas vindos do Suricata.*
 
 Assim ficou corroborado que o Suricata está a capturar tráfego, a acionar alertas e a enviar informação para o Wazuh que, por sua vez, ingere, descodifica e mostra esses alertas de forma centralizada no dashboard.
 
@@ -1712,12 +1712,12 @@ sudo dnf install epel-release dnf-plugins-core
 
 
 ![](images/image122.png)
-<sub>**Figura 102 –** Rocky via ssh: atualização do sistema com dnf update e instalação do epel-release e dnf-plugins-core.</sub>
+*Figura 102 – Rocky via ssh: atualização do sistema com dnf update e instalação do epel-release e dnf-plugins-core.*
 
 Após instalação do EPEL foi executado novamente dnf update para garantir a atualização dos repositórios.
 
 ![](images/image123.png)
-<sub>**Figura 103 –** Rocky via ssh: execução de sudo dnf update após instalação do EPEL.</sub>
+*Figura 103 – Rocky via ssh: execução de sudo dnf update após instalação do EPEL.*
 
 **Instalação do Suricata via COPR (OISF)**
 
@@ -1732,7 +1732,7 @@ sudo dnf install suricata
 
 
 ![](images/image124.png)
-<sub>**Figura 104 –** Rocky via ssh: ativação do repositório COPR @oisf/suricata-8.0 e instalação do Suricata (dnf install suricata).</sub>
+*Figura 104 – Rocky via ssh: ativação do repositório COPR @oisf/suricata-8.0 e instalação do Suricata (dnf install suricata).*
 
 **Validação da versão e ativação do serviço**
 
@@ -1749,7 +1749,7 @@ sudo systemctl start suricata
 
 
 ![](images/image125.png)
-<sub>**Figura 105 –** Rocky via ssh: validação da versão (suricata -V) e gestão do serviço (systemctl status/enable/start suricata).</sub>
+*Figura 105 – Rocky via ssh: validação da versão (suricata -V) e gestão do serviço (systemctl status/enable/start suricata).*
 
 #### Atualização de regras (suricata-update)
 
@@ -1763,7 +1763,7 @@ sudo suricata-update
 
 
 ![](images/image126.png)
-<sub>**Figura 106 –** Rocky via ssh: execução do suricata-update e escrita das regras (suricata.rules/classification) após download.</sub>
+*Figura 106 – Rocky via ssh: execução do suricata-update e escrita das regras (suricata.rules/classification) após download.*
 
 #### Identificação da interface e configuração
 
@@ -1782,7 +1782,7 @@ sudo systemctl status suricata
 
 
 ![](images/image127.png)
-<sub>**Figura 107 –** Rocky via ssh: identificação da interface ens192 e validação do serviço após alterações (restart + status).</sub>
+*Figura 107 – Rocky via ssh: identificação da interface ens192 e validação do serviço após alterações (restart + status).*
 
 **Ajuste das opções do daemon (interface)**
 
@@ -1793,7 +1793,7 @@ No ficheiro /etc/sysconfig/suricata foi definido o arranque do Suricata com capt
 > *OPTIONS="-i ens192 --user suricata"*
 
 ![](images/image128.png)
-<sub>**Figura 108 –** Rocky via ssh (/etc/sysconfig/suricata): definição de OPTIONS="-i ens192 --user suricata" para captura na interface correta.</sub>
+*Figura 108 – Rocky via ssh (/etc/sysconfig/suricata): definição de OPTIONS="-i ens192 --user suricata" para captura na interface correta.*
 
 **Ajuste das variáveis HOME_NET e EXTERNAL_NET**
 
@@ -1806,7 +1806,7 @@ Tal como no Debian, foram ajustadas as variáveis para contextualizar o tráfego
 > *EXTERNAL_NET: "any"*
 
 ![](images/image129.png)
-<sub>**Figura 109 –** Rocky via ssh (suricata.yaml): configuração de HOME_NET para 172.23.110.3 e EXTERNAL_NET como any.</sub>
+*Figura 109 – Rocky via ssh (suricata.yaml): configuração de HOME_NET para 172.23.110.3 e EXTERNAL_NET como any.*
 
 **Configuração da captura (af-packet)**
 
@@ -1819,7 +1819,7 @@ Foi definida a interface **ens192** no bloco af-packet, assegurando captura cont
 > *- interface: ens192*
 
 ![](images/image130.png)
-<sub>**Figura 110 –** Rocky via ssh (suricata.yaml): seleção da interface ens192 no bloco af-packet.</sub>
+*Figura 110 – Rocky via ssh (suricata.yaml): seleção da interface ens192 no bloco af-packet.*
 
 #### Teste de funcionamento e validação local (fast.log)
 
@@ -1833,14 +1833,14 @@ sudo tail -3 /var/log/suricata/fast.log
 
 
 ![](images/image131.png)
-<sub>**Figura 111 –** Rocky via ssh: validação local no fast.log com alertas ICMP (*GPL ICMP PING \*NIX*) após tráfego de teste.</sub>
+*Figura 111 – Rocky via ssh: validação local no fast.log com alertas ICMP (*GPL ICMP PING \*NIX*) após tráfego de teste.*
 
 **Validação no Wazuh (Threat Hunting)**
 
 Após confirmada a geração local de alertas, o passo seguinte foi validar no **Wazuh** que o agente Rocky enviou estes alertas e que os eventos estão a ser descodificados corretamente no **Threat Hunting**, de forma semelhante ao verificado no Debian.
 
 ![](images/image132.png)
-<sub>**Figura 112 –** Wazuh (Threat Hunting): eventos Suricata recebidos do agente Rocky confirmando ingestão e descodificação dos alertas.</sub>
+*Figura 112 – Wazuh (Threat Hunting): eventos Suricata recebidos do agente Rocky confirmando ingestão e descodificação dos alertas.*
 
 **Conclusão (Instalação e Configuração do Suricata)**
 
@@ -1872,7 +1872,7 @@ sudo apt -y install firewalld
 
 
 ![](images/image133.png)
-<sub>**Figura 113 –** Debian: instalação do firewalld.</sub>
+*Figura 113 – Debian: instalação do firewalld.*
 
 Após a instalação, o serviço foi activado e configurado para permitir, de forma explícita, os serviços necessários ao laboratório (SSH e HTTP).
 
@@ -1888,14 +1888,14 @@ sudo firewall-cmd --reload
 
 
 ![](images/image134.png)
-<sub>**Figura 114 –** Debian: activação do firewalld e permissão de serviços (SSH/HTTP).</sub>
+*Figura 114 – Debian: activação do firewalld e permissão de serviços (SSH/HTTP).*
 
 O comando: **sudo firewall-cmd --permanent --add-service=http && sudo firewall-cmd --reload**
 
 Foi também executado no Rocky para permitir o serviço http.
 
 ![](images/image135.png)
-<sub>**Figura 115 –** Rocky via ssh: Permissão de serviço HTTP no firewalld.</sub>
+*Figura 115 – Rocky via ssh: Permissão de serviço HTTP no firewalld.*
 
 **Regra de audit para criar “prova” dos bloqueios (firewall-cmd)**
 
@@ -1920,10 +1920,10 @@ sudo auditctl -l
 **auditctl -l** lista as **regras ativas** atualmente carregadas no auditd.
 
 ![](images/image136.png)
-<sub>**Figura 116 –** Debian: criação e validação da regra auditd para firewall-cmd.</sub>
+*Figura 116 – Debian: criação e validação da regra auditd para firewall-cmd.*
 
 ![](images/image137.png)
-<sub>**Figura 117 –** Rocky via ssh: criação e validação da regra auditd para firewall-cmd.</sub>
+*Figura 117 – Rocky via ssh: criação e validação da regra auditd para firewall-cmd.*
 
 **Nota:** A regra para FIM wazuh_fim que mostra nas imagens foi adicionada automaticamente pelo wazuh a quando da configuração do FIM numa das secções anteriores, não foi necessário nenhuma adição da minha parte.
 
@@ -1940,19 +1940,19 @@ No **Debian**, o VirtualHost foi criado em:
 - /etc/apache2/sites-available/rodrigues.local.conf
 
 ![](images/image138.png)
-<sub>**Figura 118 –** Debian (Apache2): VirtualHost **www.rodrigues.local** configurado.</sub>
+*Figura 118 – Debian (Apache2): VirtualHost **www.rodrigues.local** configurado.*
 
 No **Rocky**, o VirtualHost foi criado em:
 
 - /etc/httpd/conf.d/marcio.local.conf
 
 ![](images/image139.png)
-<sub>**Figura 119 –** Rocky (httpd): VirtualHost [**www.marcio.local**](http://www.marcio.local) configurado.</sub>
+*Figura 119 – Rocky (httpd): VirtualHost [**www.marcio.local**](http://www.marcio.local) configurado.*
 
 Com os VirtualHosts definidos, foi realizada validação a partir do **Kali**, confirmando que ambos os sites estavam acessíveis e a servir o conteúdo esperado.
 
 ![](images/image140.png)
-<sub>**Figura 120 –** Kali via terminal: validação de conteúdo dos sites (curl) em Debian e Rocky.</sub>
+*Figura 120 – Kali via terminal: validação de conteúdo dos sites (curl) em Debian e Rocky.*
 
 **Foram só mostrados os virtualhosts e o conteúdo dos sites como validação, e tal como pedido pelo enunciado a criação dos sites foi omitida.**
 
@@ -1975,7 +1975,7 @@ Foi feita a preparação no **Wazuh-manager** através do ficheiro:
 O objectivo é garantir parsing correcto de logs JSON e a extração de campos essenciais (nomeadamente IPs), permitindo mais tarde aplicar regras e acções automáticas.
 
 ![](images/image141.png)
-<sub>**Figura 121 –** Wazuh-manager: edição do ficheiro local_decoder.xml para suportar parsing de eventos relevantes.</sub>
+*Figura 121 – Wazuh-manager: edição do ficheiro local_decoder.xml para suportar parsing de eventos relevantes.*
 
 **Integração com firewalld-drop (Active Response)**
 
@@ -1985,7 +1985,7 @@ Para que o Wazuh consiga aplicar bloqueios em hosts que usam *firewalld* (Debian
 Isto permite que, nas secções seguintes, quando o bloco active response propriamente dito for adicionado, as regras do Wazuh possam acionar automaticamente o script apropriado para bloquear o IP atacante na firewall do agente
 
 ![](images/image142.png)
-<sub>**Figura 122 –** Wazuh-manager (ossec.conf): activação/adição do comando firewalld-drop para Active Response.</sub>
+*Figura 122 – Wazuh-manager (ossec.conf): activação/adição do comando firewalld-drop para Active Response.*
 
 Após as alterações, foi reiniciado o serviço do manager para aplicar a configuração:
 
@@ -1995,7 +1995,7 @@ sudo systemctl restart wazuh-manager
 
 
 ![](images/image143.png)
-<sub>**Figura 123 –** Wazuh-manager: reinício do serviço após alterações (ossec.conf).</sub>
+*Figura 123 – Wazuh-manager: reinício do serviço após alterações (ossec.conf).*
 
 ## 6.4 Active response ao Nmap
 
@@ -2028,7 +2028,7 @@ Para evitar excesso de alertas repetidos no Wazuh durante a execução de scans,
 O ficheiro threshold está localizado em **/etc/suricata/threshold.config.**
 
 ![](images/image144.png)
-<sub>**Figura 124 –** Debian: Configuração de thresholds no Suricata para reduzir alertas repetitivos do Nmap Scripting Engine (1 alerta por 60s por IP de origem).</sub>
+*Figura 124 – Debian: Configuração de thresholds no Suricata para reduzir alertas repetitivos do Nmap Scripting Engine (1 alerta por 60s por IP de origem).*
 
 *threshold gen_id 1, sig_id 2009358, type limit, track by_src, count 1, seconds 60*
 
@@ -2051,7 +2051,7 @@ O ficheiro threshold está localizado em **/etc/suricata/threshold.config.**
 Garantir que a linha threshold-file não está comentada e que aponta para a localização do ficheiro **/etc/suricata/threshold.config.**
 
 ![](images/image145.png)
-<sub>**Figura 125 –** Debian: Referência ao threshold.config no suricata.yaml através do parâmetro threshold-file.</sub>
+*Figura 125 – Debian: Referência ao threshold.config no suricata.yaml através do parâmetro threshold-file.*
 
 **Efeito prático:**
 
@@ -2071,7 +2071,7 @@ Como o enunciado exige um comportamento **individualizado por alvo**, foram cria
 - **Regra 100205 (Debian)**: dispara quando o evento corresponde ao padrão de scan nmap e o **destino é o Debian (172.23.110.2)**, aplicando bloqueio por **15 minutos**.
 
 ![](images/image146.png)
-<sub>**Figura 126 –** Wazuh Manager: Regras customizadas no local_rules.xml para deteção de Nmap NSE por destino (Rocky 10 min / Debian 15 min).</sub>
+*Figura 126 – Wazuh Manager: Regras customizadas no local_rules.xml para deteção de Nmap NSE por destino (Rocky 10 min / Debian 15 min).*
 
 **O que elas fazem:**
 
@@ -2117,10 +2117,10 @@ sudo systemctl restart wazuh-manager
 
 
 ![](images/image147.png)
-<sub>**Figura 127 –** Configuração do active-response no ossec.conf para executar firewalld-drop com timeouts distintos (600s e 900s).</sub>
+*Figura 127 – Configuração do active-response no ossec.conf para executar firewalld-drop com timeouts distintos (600s e 900s).*
 
 ![](images/image148.png)
-<sub>**Figura 128 –** Wazuh Server via ssh:Reinício do serviço wazuh-manager após alterações ao ossec.conf.</sub>
+*Figura 128 – Wazuh Server via ssh:Reinício do serviço wazuh-manager após alterações ao ossec.conf.*
 
 ### 6.4.3 Testes e provas
 
@@ -2140,7 +2140,7 @@ sudo nmap -sS --script=vuln 172.23.110.\*
 - **172.23.110.\***: o **alvo** do scan (IP a analisar .2 e .3).
 
 ![](images/image149.png)
-<sub>**Figura 129 –** Kali: Execução dos scans Nmap finais a partir do Kali/Parrot (Rocky e Debian) com timestamps que permitem correlação com os alertas.</sub>
+*Figura 129 – Kali: Execução dos scans Nmap finais a partir do Kali/Parrot (Rocky e Debian) com timestamps que permitem correlação com os alertas.*
 
 #### Evidência no Wazuh (alerta + ação)
 
@@ -2153,7 +2153,7 @@ sudo nmap -sS --script=vuln 172.23.110.\*
 **Filtro utilizado:** *rule.id:(100205 or 100204 or 657)*
 
 ![](images/image150.png)
-<sub>**Figura 130 –** Wazuh Threat Hunting: eventos que mostram a deteção do scan (Rocky/Debian) e a execução do active response (add/delete).</sub>
+*Figura 130 – Wazuh Threat Hunting: eventos que mostram a deteção do scan (Rocky/Debian) e a execução do active response (add/delete).*
 
 #### Prova do bloqueio local (auditoria do firewalld)
 
@@ -2170,10 +2170,10 @@ Para evidenciar tecnicamente o bloqueio, foram recolhidos logs de auditoria que 
 Isto valida de forma objetiva os **10 minutos no Rocky** e os **15 minutos no Debian.**
 
 ![](images/image151.png)
-<sub>**Figura 131 –** Prova no Rocky: auditoria do firewalld evidencia add-rich-rule e remove-rich-rule (bloqueio 10 minutos).</sub>
+*Figura 131 – Prova no Rocky: auditoria do firewalld evidencia add-rich-rule e remove-rich-rule (bloqueio 10 minutos).*
 
 ![](images/image152.png)
-<sub>**Figura 132 –** Prova no Debian: auditoria do firewalld evidencia add-rich-rule e remove-rich-rule (bloqueio 15 minutos).</sub>
+*Figura 132 – Prova no Debian: auditoria do firewalld evidencia add-rich-rule e remove-rich-rule (bloqueio 15 minutos).*
 
 **Conclusão Active response ao Nmap**
 
@@ -2212,7 +2212,7 @@ cd GoldenEye
 ./goldeneye.py http://www.marcio.local
 
 ![](images/image153.png)
-<sub>**Figura 133 –** Kali: obtenção do GoldenEye e primeira execução para gerar carga HTTP contra o alvo.</sub>
+*Figura 133 – Kali: obtenção do GoldenEye e primeira execução para gerar carga HTTP contra o alvo.*
 
 #### Captura dos primeiros eventos no Wazuh 
 
@@ -2221,15 +2221,15 @@ Após a execução do ataque, foi efetuada validação no Wazuh Dashboard. Ao an
 Como se pode ver na imagem abaixo, adicionei mais um campo de visualização que permitiu verificar que há vários diferentes signature ids (regras) que disparam durante este ataque.
 
 ![](images/image154.png)
-<sub>**Figura 134 –** Wazuh Threat Hunting: eventos Suricata durante o DoS e identificação de data.alert.signature_id associados ao pico de tráfego.</sub>
+*Figura 134 – Wazuh Threat Hunting: eventos Suricata durante o DoS e identificação de data.alert.signature_id associados ao pico de tráfego.*
 
 Para confirmar quais as assinaturas mais frequentes (e evitar escolher um evento isolado), foi utilizada a visualização de “Top values” do campo data.alert.signature_id, no Painel **Explore -\> Discover** permitindo obter rapidamente os IDs mais recorrentes no período do ataque.
 
 ![](images/image155.png)
-<sub>**Figura 135 –** Wazuh Dashboard: Localização do Menu Discover</sub>
+*Figura 135 – Wazuh Dashboard: Localização do Menu Discover*
 
 ![](images/image156.png)
-<sub>**Figura 136 –** Wazuh Discover: distribuição (“Top values”) dos data.alert.signature_id mais frequentes durante o ataque DoS</sub>
+*Figura 136 – Wazuh Discover: distribuição (“Top values”) dos data.alert.signature_id mais frequentes durante o ataque DoS*
 
 Com base na análise em Discovery/Threat Hunting, foi possível identificar um conjunto de **signature_id** recorrentes durante o ataque. Estes IDs serão usados como condição de deteção/correlação no Wazuh para acionar o bloqueio automático do IP atacante.
 
@@ -2248,7 +2248,7 @@ Para evitar o excesso de ruído criado com uma imensidão de alertas (porque par
 - **Regra 100302 (Debian)**: igual lógica, mas aplicada ao Debian (172.23.110.2), com bloqueio de **40 minutos**.
 
 ![](images/image157.png)
-<sub>**Figura 137 –** Wazuh Manager (local_rules.xml): regras customizadas para deteção de DoS com base em alert.signature_id, com lógica por destino (Rocky/Debian) e cooldown.</sub>
+*Figura 137 – Wazuh Manager (local_rules.xml): regras customizadas para deteção de DoS com base em alert.signature_id, com lógica por destino (Rocky/Debian) e cooldown.*
 
 **O que estas regras fazem (explicação dos campos):**
 
@@ -2297,7 +2297,7 @@ Depois de criadas as regras de deteção, foi configurado o **active response** 
 - rules_id 100302 com timeout 2400 → **40 minutos** (Debian)
 
 ![](images/image158.png)
-<sub>**Figura 138 –** Wazuh-manager (ossec.conf): adição dos blocos \<active-response\> para executar firewalld-drop com timeouts de 30min (Rocky) e 40min (Debian).</sub>
+*Figura 138 – Wazuh-manager (ossec.conf): adição dos blocos \<active-response\> para executar firewalld-drop com timeouts de 30min (Rocky) e 40min (Debian).*
 
 **Excerto (ossec.conf):**
 
@@ -2322,7 +2322,7 @@ Depois de criadas as regras de deteção, foi configurado o **active response** 
 Após gravar o ossec.conf, foi reiniciado o serviço do **wazuh-manager** para aplicar a configuração.
 
 ![](images/image159.png)
-<sub>**Figura 139 –** Wazuh Server via SSH: edição do ossec.conf e reinício do serviço wazuh-manager para aplicar o active response.</sub>
+*Figura 139 – Wazuh Server via SSH: edição do ossec.conf e reinício do serviço wazuh-manager para aplicar o active response.*
 
 **Comando executado**
 
@@ -2338,10 +2338,10 @@ sudo systemctl restart wazuh-manager
 Por fim, foi executado novamente o teste DOS no Kali contra os dois websites (Rocky e Debian), com o objetivo de gerar tráfego suficiente para ultrapassar o limiar das regras e permitir a fase seguinte (provas do bloqueio).
 
 ![](images/image160.png)
-<sub>**Figura 140 –** Kali: execução do teste de carga HTTP contra www.marcio.local (alvo Rocky) para disparar alertas e permitir a correlação no Wazuh.</sub>
+*Figura 140 – Kali: execução do teste de carga HTTP contra www.marcio.local (alvo Rocky) para disparar alertas e permitir a correlação no Wazuh.*
 
 ![](images/image161.png)
-<sub>**Figura 141 –** Kali: execução do teste de carga HTTP contra www.rodrigues.local (alvo Debian) para disparar alertas e permitir a correlação no Wazuh.</sub>
+*Figura 141 – Kali: execução do teste de carga HTTP contra www.rodrigues.local (alvo Debian) para disparar alertas e permitir a correlação no Wazuh.*
 
 **Comandos (Kali):**
 
@@ -2360,7 +2360,7 @@ Para esta validação foi aplicado um filtro por rule.id, incluindo:
 - 657 (evento gerado pelo Wazuh quando executa o active response firewalld-drop em modo **add/delete**)
 
 ![](images/image162.png)
-<sub>**Figura 142 –** Wazuh Threat Hunting: evidência do disparo das regras **100301/100302** e dos eventos **657** (“Active response: … firewalld-drop - add/delete”).</sub>
+*Figura 142 – Wazuh Threat Hunting: evidência do disparo das regras **100301/100302** e dos eventos **657** (“Active response: … firewalld-drop - add/delete”).*
 
 #### Validação Local (Agentes)
 
@@ -2422,10 +2422,10 @@ Esses são parâmetros típicos de firewall-cmd para adicionar/remover **rich ru
 - Imprime o bloco inteiro \$0 e uma linha em branco extra (\n) para separar visualmente.
 
 ![](images/image163.png)
-<sub>**Figura 143 –** Rocky auditd (ausearch): execução do firewall-cmd --add-rich-rule ... drop para bloquear o IP atacante **172.23.110.6**, seguida do --remove-rich-rule para remoção automática do bloqueio executado pelo gid=wazuh.</sub>
+*Figura 143 – Rocky auditd (ausearch): execução do firewall-cmd --add-rich-rule ... drop para bloquear o IP atacante **172.23.110.6**, seguida do --remove-rich-rule para remoção automática do bloqueio executado pelo gid=wazuh.*
 
 ![](images/image164.png)
-<sub>**Figura 144 –** Debian auditd: registo do --add-rich-rule e do --remove-rich-rule para o IP atacante **172.23.110.6** no debian.</sub>
+*Figura 144 – Debian auditd: registo do --add-rich-rule e do --remove-rich-rule para o IP atacante **172.23.110.6** no debian.*
 
 **Conclusão Active Response a um DOS**
 
@@ -2481,21 +2481,21 @@ sudo apt install zaproxy
 
 
 ![](images/image165.png)
-<sub>**Figura 145 –** Kali: instalação/validação do pacote zaproxy via APT.</sub>
+*Figura 145 – Kali: instalação/validação do pacote zaproxy via APT.*
 
 **Primeiro arranque e escolha do modo de scan**
 
 Após a instalação, foi iniciado o ZAP e selecionada a opção de scan automatizado (*Automated Scan*), adequada para rapidamente gerar tráfego típico de spider + testes iniciais.
 
 ![](images/image166.png)
-<sub>**Figura 146 –** OWASP ZAP: ecrã inicial com opção **Automated Scan** para iniciar o scan ao alvo.</sub>
+*Figura 146 – OWASP ZAP: ecrã inicial com opção **Automated Scan** para iniciar o scan ao alvo.*
 
 **Observações do scan e conclusões para criação da regra no Suricata**
 
 Durante o scan ao website alvo, verificou-se um aumento significativo do número de requests, incluindo muitos pedidos a recursos comuns e respostas **404** (indicando tentativas de descoberta/enumeração). Este comportamento é típico de web scanning, pois a ferramenta tenta identificar ficheiros, vulnerabilidades e endpoints existentes.
 
 ![](images/image167.png)
-<sub>**Figura 147 –** OWASP ZAP: evidência do scan (elevado número de requests) e múltiplas respostas, refletindo enumeração automática do website.</sub>
+*Figura 147 – OWASP ZAP: evidência do scan (elevado número de requests) e múltiplas respostas, refletindo enumeração automática do website.*
 
 - **Conclusão que tirei:**
 
@@ -2580,18 +2580,18 @@ sudo systemctl restart suricata
 - Reinicia o serviço do Suricata, aplicando as alterações (carregando a nova regra).
 
 ![](images/image168.png)
-<sub>**Figura 148 –** Agente Rocky: criação/edição do ficheiro local.rules com uma regra “ZAP-like web scan/fuzzing” e aplicação de permissões/validação da configuração.</sub>
+*Figura 148 – Agente Rocky: criação/edição do ficheiro local.rules com uma regra “ZAP-like web scan/fuzzing” e aplicação de permissões/validação da configuração.*
 
 ![](images/image169.png)
-<sub>**Figura 149 –** Agente Rocy (Suricata): Adição no suricata.yaml de local.rules incluído no rule-files.</sub>
+*Figura 149 – Agente Rocy (Suricata): Adição no suricata.yaml de local.rules incluído no rule-files.*
 
 Foi repetido o mesmo procedimento no **Debian**, garantindo que ambos os servidores (Rocky e Debian) conseguem detetar o comportamento de web scan/fuzzing localmente no Suricata e enviar os alertas para o Wazuh.
 
 ![](images/image170.png)
-<sub>**Figura 150 –** Agente Debian: criação/edição do ficheiro local.rules com uma regra “ZAP-like web scan/fuzzing” e aplicação de permissões/validação da configuração.</sub>
+*Figura 150 – Agente Debian: criação/edição do ficheiro local.rules com uma regra “ZAP-like web scan/fuzzing” e aplicação de permissões/validação da configuração.*
 
 ![](images/image171.png)
-<sub>**Figura 151 –** Agente Debian (Suricata): Adição no suricata.yaml de local.rules incluído no rule-files.</sub>
+*Figura 151 – Agente Debian (Suricata): Adição no suricata.yaml de local.rules incluído no rule-files.*
 
 **Porque é que esta regra foi construída desta forma (raciocínio)**
 
@@ -2616,7 +2616,7 @@ Após repetir o scan no ZAP, foi possível confirmar no Wazuh (Threat Hunting) q
 - os eventos chegam ao Wazuh, ficando prontos para correlação e Active Response na secção seguinte.
 
 ![](images/image172.png)
-<sub>**Figura 152 –** Wazuh Threat Hunting: alertas Suricata durante o Web Scan, incluindo o alerta “LOCAL ZAP-like web scan/fuzzing…”, confirmando o disparo da regra.</sub>
+*Figura 152 – Wazuh Threat Hunting: alertas Suricata durante o Web Scan, incluindo o alerta “LOCAL ZAP-like web scan/fuzzing…”, confirmando o disparo da regra.*
 
 ### 6.6.4 Criação de regras Wazuh para Active Response
 
@@ -2633,7 +2633,7 @@ Foram criadas duas regras no local_rules.xml, uma para cada servidor, garantindo
 - **Regra 100402 (Debian)**: reage ao mesmo signature_id = 910040, mas com dest_ip = 172.23.110.2 (Debian).
 
 ![](images/image173.png)
-<sub>**Figura 153 –** Wazuh Manager (local_rules.xml): regras **100401** e **100402** para correlacionar com o SID 910040 e diferenciar o destino (Rocky/Debian), preparando o gatilho para o Active Response.</sub>
+*Figura 153 – Wazuh Manager (local_rules.xml): regras **100401** e **100402** para correlacionar com o SID 910040 e diferenciar o destino (Rocky/Debian), preparando o gatilho para o Active Response.*
 
 **Excerto (local_rules.xml):**
 
@@ -2680,7 +2680,7 @@ Após criar as regras, foram adicionados dois blocos de *\<active-response\>* no
 - rules_id 100402 com timeout 7200 → **2 horas** (Debian)
 
 ![](images/image174.png)
-<sub>**Figura 154 –** Wazuh-manager (ossec.conf): blocos \<active-response\> para firewalld-drop com timeouts de **3600s (1h)** e **7200s (2h)**, associados às regras 100401/100402.</sub>
+*Figura 154 – Wazuh-manager (ossec.conf): blocos \<active-response\> para firewalld-drop com timeouts de **3600s (1h)** e **7200s (2h)**, associados às regras 100401/100402.*
 
 **Excerto (ossec.conf):**
 
@@ -2708,7 +2708,7 @@ sudo systemctl restart wazuh-manager
 
 
 ![](images/image175.png)
-<sub>**Figura 155 –** Ubuntu server Wazuh-manager: edição do ossec.conf (conteúdo na figura 154) e reinício do serviço wazuh-manager para aplicar as regras de Active Response.</sub>
+*Figura 155 – Ubuntu server Wazuh-manager: edição do ossec.conf (conteúdo na figura 154) e reinício do serviço wazuh-manager para aplicar as regras de Active Response.*
 
 **Este cenário fica assim pronto para o derradeiro teste e para as provas finais.**
 
@@ -2729,12 +2729,12 @@ sudo systemctl restart wazuh-manager
 Foi efetuado um scan ao site [**www.marcio.local**](http://www.marcio.local) (servidor Rocky). No ZAP observa-se que o scan parou a meio, não tendo sim completado, o que é um bom indicador de que foi bloqueado. Ainda para prova é possível ver o timestamp do momento do teste, confirmando o período em que o tráfego foi gerado.
 
 ![](images/image176.png)
-<sub>**Figura 156 –** OWASP ZAP: execução do scan ao [**www.marcio.local**](http://www.marcio.local) (Rocky) e evidência temporal do início do tráfego gerado.</sub>
+*Figura 156 – OWASP ZAP: execução do scan ao [**www.marcio.local**](http://www.marcio.local) (Rocky) e evidência temporal do início do tráfego gerado.*
 
 De seguida, foi repetido o procedimento para o site [**www.rodrigues.local**](http://www.rodrigues.local) (servidor Debian), garantindo o mesmo tipo de comportamento de scan/enumeração para validar o bloqueio com tempo diferente (2h).
 
 ![](images/image177.png)
-<sub>**Figura 157 –** OWASP ZAP: execução do scan ao [**www.rodrigues.local**](http://www.rodrigues.local) (Debian) e evidência temporal do tráfego gerado.</sub>
+*Figura 157 – OWASP ZAP: execução do scan ao [**www.rodrigues.local**](http://www.rodrigues.local) (Debian) e evidência temporal do tráfego gerado.*
 
 #### Confirmação no Wazuh 
 
@@ -2747,7 +2747,7 @@ Após os scans, foi validado no **Wazuh Threat Hunting** que:
 - O Wazuh registou também os eventos de Active Response (**rule.id 657**) com as ações firewalld-drop - add e posteriormente firewalld-drop – delete com a duração correcta, confirmando o ciclo completo (aplicar e remover).
 
 ![](images/image178.png)
-<sub>**Figura 158 –** Wazuh Threat Hunting: evidência do disparo das regras **100401/100402** e eventos **657** (add/delete), mostrando o IP **172.23.110.6** bloqueado 1h (Rocky) e 2h (Debian).</sub>
+*Figura 158 – Wazuh Threat Hunting: evidência do disparo das regras **100401/100402** e eventos **657** (add/delete), mostrando o IP **172.23.110.6** bloqueado 1h (Rocky) e 2h (Debian).*
 
 #### Prova local no Rocky e no Debian (auditd)
 
@@ -2764,7 +2764,7 @@ No Rocky, o log mostra:
 O detalhe **gid=wazuh** reforça que a ação foi executada pelo contexto do Wazuh/Active Response.
 
 ![](images/image179.png)
-<sub>**Figura 159 –** Rocky (auditd): evidência de --add-rich-rule e --remove-rich-rule para **172.23.110.6**, com timestamps coerentes com bloqueio de **1 hora**.</sub>
+*Figura 159 – Rocky (auditd): evidência de --add-rich-rule e --remove-rich-rule para **172.23.110.6**, com timestamps coerentes com bloqueio de **1 hora**.*
 
 **Comando usado:**
 
@@ -2794,7 +2794,7 @@ No Debian, o log mostra:
 Mais uma vez, é visível **gid=wazuh**, confirmando execução pelo Active Response.
 
 ![](images/image180.png)
-<sub>**Figura 160 –** Debian (auditd): evidência de --add-rich-rule e --remove-rich-rule para **172.23.110.6**, com timestamps coerentes com bloqueio de **2 horas**.</sub>
+*Figura 160 – Debian (auditd): evidência de --add-rich-rule e --remove-rich-rule para **172.23.110.6**, com timestamps coerentes com bloqueio de **2 horas**.*
 
 **Conclusão Active response ao ZAP**
 
