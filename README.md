@@ -301,7 +301,7 @@ sudo systemctl restart wazuh-manager
 ```
 
 
-**Alteração aplicada no ficheiro /var/ossec/etc/ossec.conf:**
+**Alteração aplicada no ficheiro `/var/ossec/etc/ossec.conf`:**
 
 ```xml
 <logall>yes</logall>
@@ -312,7 +312,7 @@ sudo systemctl restart wazuh-manager
 ***Figura 13 —** Backup do ficheiro ossec.conf, edição e reinício do serviço wazuh-manager.*
 
 ![](images/image16.png)
-***Figura 14 —** Configuração do Wazuh Manager: ativação de `<logall>yes</logall>` em /var/ossec/etc/ossec.conf.*
+***Figura 14 —** Configuração do Wazuh Manager: ativação de `<logall>yes</logall>` em `/var/ossec/etc/ossec.conf.`*
 
 ## 3.2. Criação de grupos
 
@@ -491,9 +491,9 @@ O objetivo desta secção é configurar o **FIM** de forma a que o Wazuh gere al
 
 **Locais a “vigiar” (neste projeto):**
 
-- **Rocky (MR):** /home/formando
+- **Rocky (MR):** `/home/formando`
 
-- **Debian (Mrodrigues):** /home/formando/Downloads
+- **Debian (Mrodrigues):** `/home/formando/Downloads`
 
 - **Windows 10/11 (MarcioRodrigues):** para **todos os utilizadores locais**, a pasta C:\Users\username\Documents (vou demonstrar com 2 utilizadores: **formando** e **bacalhau**).
 
@@ -629,13 +629,13 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
 2.  No grupo **Linux**, configurei o syscheck com **whodata** e report_changes, aplicando diretórios diferentes por agente name (conforme o enunciado):
 
-    - Rocky (MR): /home/formando
+    - Rocky (MR): `/home/formando`
 
-    - Debian (Mrodrigues): /home/formando/Downloads (ver Figura 26).
+    - Debian (Mrodrigues): `/home/formando/Downloads` (ver Figura 26).
 
-    - **whodata="yes"** (utilização do audit)
+    - **`whodata="yes"`** (utilização do audit)
 
-    - **report_changes="yes"** (para guardar diffs quando aplicável)
+    - **`report_changes="yes"`** (para guardar diffs quando aplicável)
 
 ```xml
 <agent_config name="MR">
@@ -658,7 +658,7 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
 
 ![](images/image46.png)
-***Figura 26 —** agent.conf do grupo Linux com FIM (whodata="yes" + provider audit) e diretórios por agente.*
+***Figura 26 —** agent.conf do grupo Linux com FIM (`whodata="yes"` + provider audit) e diretórios por agente.*
 
 3.  Depois parti para a configuração do grupo Windows (ver Figura 27).
 
@@ -683,9 +683,9 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
 Todos os agentes do grupo passam a reportar eventos FIM de acordo com a pasta definida.
 
-- Rocky (MR) → /home/formando
+- Rocky (MR) → `/home/formando`
 
-- Debian (Mrodrigues) → /home/formando/Downloads
+- Debian (Mrodrigues) → `/home/formando/Downloads`
 
 - Windows (MarcioRodrigues) → C:\Users\\\Documents
 
@@ -695,7 +695,7 @@ O Wazuh começa a gerar alertas de **added / modified / deleted**, e quando poss
 
 ### 4.3.1 Debian
 
-Realizei testes no Debian criando, alterando e removendo um ficheiro no diretório monitorizado (/home/formando/Downloads) e validei a geração de eventos no Wazuh Dashboard (ver Figuras 29 a 34).
+Realizei testes no Debian criando, alterando e removendo um ficheiro no diretório monitorizado (`/home/formando/Downloads`) e validei a geração de eventos no Wazuh Dashboard (ver Figuras 29 a 34).
 
 **Passos:**
 
@@ -731,13 +731,13 @@ rm ficheiro.txt
 
 3.  Abri o detalhe do evento de criação e visualizei campos do whodata, que permitem provar que o FIM funcionou incluindo (ver Figura 32).
 
-    - processo (ex.: /usr/bin/touch)
+    - processo (ex.: `/usr/bin/touch`)
 
     - utilizador (ex.: formando)
 
     <!-- -->
 
-    - Path que foi monitorizado (/home/formando/Downloads/ficheiro.txt).
+    - Path que foi monitorizado (`/home/formando/Downloads/ficheiro.txt`).
 
 ![](images/image52.png)
 ***Figura 32 —** Detalhe do evento com utilizador/processo e path.*
@@ -764,13 +764,13 @@ sudo tail -n 300 /var/log/audit/audit.log \| grep ficheiro
 
 **Resultado e conclusão Debian:**
 
-No Wazuh ficam registados 3 eventos FIM (added/modified/deleted) para /home/formando/Downloads/ficheiro.txt, e nos detalhes do evento existe prova do nome do ficheiro, do utilizador e do conteúdo alterado.
+No Wazuh ficam registados 3 eventos FIM (added/modified/deleted) para `/home/formando/Downloads/ficheiro.txt`, e nos detalhes do evento existe prova do nome do ficheiro, do utilizador e do conteúdo alterado.
 
 Em paralelo, o audit.log mostra eventos consistentes (CREATE/NORMAL/DELETE) associados ao mesmo ficheiro, comprovando a recolha pelo auditd.
 
 ### 4.3.2 Rocky
 
-Realizei testes no Rocky (agente **MR**) criando, alterando e removendo um ficheiro no diretório monitorizado (**/home/formando**) e validei a geração de eventos no Wazuh Dashboard (FIM) e nos logs do audit.
+Realizei testes no Rocky (agente **MR**) criando, alterando e removendo um ficheiro no diretório monitorizado (**`/home/formando`**) e validei a geração de eventos no Wazuh Dashboard (FIM) e nos logs do audit.
 
 **Passos:**
 
@@ -792,7 +792,7 @@ sudo tail -n 400 /var/log/audit/audit.log \| grep ficheiroRocky
 2.  No Wazuh Dashboard, acedi a **File Integrity Monitoring → Events** e confirmei que surgiram os eventos para o agente **MR**.
 
 ![](images/image57.png)
-***Figura 37 —** Lista de eventos FIM (added/modified/deleted) para /home/formando/ficheiroRocky.txt.*
+***Figura 37 —** Lista de eventos FIM (added/modified/deleted) para `/home/formando/ficheiroRocky.txt.`*
 
 3.  Abri o detalhe do evento de criação (**added**) e comprovei o caminho do ficheiro e a informação do evento.
 
@@ -807,7 +807,7 @@ sudo tail -n 400 /var/log/audit/audit.log \| grep ficheiroRocky
 5.  Por fim, validei o evento de eliminação (**deleted**) no detalhe do alerta.
 
 ![](images/image60.png)
-***Figura 40 —** Detalhe do evento “deleted” (“File deleted”) para /home/formando/ficheiroRocky.txt.*
+***Figura 40 —** Detalhe do evento “deleted” (“File deleted”) para `/home/formando/ficheiroRocky.txt.`*
 
 **Resultado e Conclusão Rocky:**
 
@@ -871,7 +871,7 @@ Criação de dois ficheiros para **2 utilizadores locais diferentes**, edição 
 ![](images/image70.png)
 ***Figura 50 —** Event Viewer (Security): seleção de eventos e exportação via “Save Selected Events…”.*
 
-11. Após a exportação, foi confirmada a existência dos eventos nos **Saved Logs**, permitindo validar em detalhe o conteúdo do evento, nomeadamente o **Object Name** (caminho completo do ficheiro monitorizado), comprovando que os registos correspondem às ações realizadas nos ficheiros dentro de **C:\Users\<utilizador\>\Documents**.
+11. Após a exportação, foi confirmada a existência dos eventos nos **Saved Logs**, permitindo validar em detalhe o conteúdo do evento, nomeadamente o **Object Name** (caminho completo do ficheiro monitorizado), comprovando que os registos correspondem às ações realizadas nos ficheiros dentro de **C:\Users`<utilizador>`\Documents**.
 
 ![](images/image71.png)
 ***Figura 51 —** Saved Logs: detalhe do evento com o caminho do ficheiro (Object Name) na pasta Documents do utilizador.*
@@ -921,12 +921,12 @@ Este mecanismo será demonstrado nos seguintes sistemas e diretórios (conforme 
 
 - **Rocky Linux**
 
-> Diretório: /home/formando
+> Diretório: `/home/formando`
 >
 > Ação: deteção de ficheiro EICAR → envio da hash ao VirusTotal → eliminação automática do ficheiro.
 
 - **Debian**  
-  Diretório: /home/formando/Downloads
+  Diretório: `/home/formando/Downloads`
 
 > Ação idêntica à do Rocky, validando que a resposta ativa funciona igualmente neste endpoint.
 
@@ -1028,7 +1028,7 @@ Em resumo: ambas elevam a severidade para **12** e distinguem **sucesso vs erro*
 
 Em seguida foi configurada a integração com o VirusTotal e a **Active Response**, através do ficheiro de configuração do Manager:
 
-5.  Foi editado o ficheiro /var/ossec/etc/ossec.conf, adicionando os comandos de resposta ativa para Linux e Windows e as respetivas secções \<active-response\>.
+5.  Foi editado o ficheiro `/var/ossec/etc/ossec.conf`, adicionando os comandos de resposta ativa para Linux e Windows e as respetivas secções `<active-response>`.
 
 ![](images/image78.png)
 ***Figura 58 –** Configuração de comandos e *active-response* no ossec.conf.*
@@ -1145,7 +1145,7 @@ O FIM e os paths a monitorizar pelo Wazuh **já foram previamente configurados n
 
 ## 5.3 Debian Active Response
 
-Nesta secção é demonstrada a implementação e validação do mecanismo de **Active Response** no sistema Debian. O objetivo é comprovar que, após a deteção de um ficheiro malicioso (EICAR) na pasta /home/formando/Downloads, o Wazuh é capaz de correlacionar os eventos de **File Integrity Monitoring**, validar a ameaça através do **VirusTotal** e executar automaticamente a resposta ativa para remoção do ficheiro, garantindo simultaneamente o registo detalhado dos eventos no sistema local e no Wazuh.
+Nesta secção é demonstrada a implementação e validação do mecanismo de **Active Response** no sistema Debian. O objetivo é comprovar que, após a deteção de um ficheiro malicioso (EICAR) na pasta `/home/formando/Downloads`, o Wazuh é capaz de correlacionar os eventos de **File Integrity Monitoring**, validar a ameaça através do **VirusTotal** e executar automaticamente a resposta ativa para remoção do ficheiro, garantindo simultaneamente o registo detalhado dos eventos no sistema local e no Wazuh.
 
 ### 5.3.1 Instalação do jq
 
@@ -1158,12 +1158,12 @@ Esta ferramenta é essencial, pois permite extrair campos específicos do JSON r
 
 ### 5.3.2 Criação do script para Active Response
 
-Após a instalação do jq, foi criado o script responsável pela remoção automática do ficheiro identificado como malicioso em /var/ossec/active-response/bin/. O script encontra-se no ponto 4 neste link pronto a ser copiado:
+Após a instalação do jq, foi criado o script responsável pela remoção automática do ficheiro identificado como malicioso em `/var/ossec/active-response/bin/.` O script encontra-se no ponto 4 neste link pronto a ser copiado:
 
 <https://documentation.wazuh.com/current/proof-of-concept-guide/detect-remove-malware-virustotal.html#configuration-for-the-ubuntu-endpoint>
 
 ![](images/image83.png)
-***Figura 63 –** Conteúdo do script /var/ossec/active-response/bin/remove-threat.sh*
+***Figura 63 –** Conteúdo do script `/var/ossec/active-response/bin/remove-threat.sh`*
 
 Após a criação do script, foram aplicadas permissões e ownership adequados e reiniciado o serviço do agente para aplicar as alterações, garantindo que este pode ser executado pelo serviço do Wazuh.
 
@@ -1182,20 +1182,20 @@ systemctl restart wazuh-agent
 De seguida foi confirmada a existência do script e as permissões no diretório dos active-responses/bin.
 
 ![](images/image85.png)
-***Figura 65 –** Validação com ls -al /var/ossec/active-response/bin confirmando o remove-threat.sh com permissões e owner definidos.*
+***Figura 65 –** Validação com ls -al `/var/ossec/active-response/bin` confirmando o remove-threat.sh com permissões e owner definidos.*
 
 ### 5.3.3 Testes para prova
 
 *(prova no Wazuh + correlação com logs locais do Debian)*
 
-Para simular um ficheiro malicioso foi descarregado o ficheiro de teste **EICAR** para a pasta monitorizada /home/formando/Downloads. Os eventos no Wazuh mostram que o ficheiro é criado e, posteriormente, removido, e os logs locais evidenciam e permitem correlacionar os eventos associados tendo sido criados à mesma hora, provando assim que o active response está a funcionar como pretendido.
+Para simular um ficheiro malicioso foi descarregado o ficheiro de teste **EICAR** para a pasta monitorizada `/home/formando/Downloads.` Os eventos no Wazuh mostram que o ficheiro é criado e, posteriormente, removido, e os logs locais evidenciam e permitem correlacionar os eventos associados tendo sido criados à mesma hora, provando assim que o active response está a funcionar como pretendido.
 
 **Passos**:
 
 1.  Download do ficheiro Eicar.com
 
 ![](images/image86.png)
-***Figura 66 –** Download do eicar.com para /home/formando/Downloads e validação inicial local via logs (criação e eliminação do ficheiro).*
+***Figura 66 –** Download do eicar.com para `/home/formando/Downloads` e validação inicial local via logs (criação e eliminação do ficheiro).*
 
 2.  No Wazuh (**Threat Hunting -\> Events**), selecionando o agente Debian é possível observar a sequência de eventos: alerta do VirusTotal a indicar deteção por múltiplos engines e o registo de execução do Active Response com remoção do ficheiro.
 
@@ -1228,7 +1228,7 @@ De seguida mostrarei o mesmo para o Rocky.
 
 ## 5.4 Rocky Active Response
 
-Nesta secção é demonstrada a implementação e validação do mecanismo de **Active Response** no sistema **Rocky Linux (MR)**. O objetivo é comprovar que, após a deteção de um ficheiro malicioso (EICAR) no diretório **/home/formando**, o Wazuh é capaz de correlacionar os eventos de **File Integrity Monitoring**, validar a ameaça através do **VirusTotal** e executar automaticamente a resposta ativa para remoção do ficheiro, garantindo simultaneamente evidência no **Rocky** e no **Wazuh Dashboard**.
+Nesta secção é demonstrada a implementação e validação do mecanismo de **Active Response** no sistema **Rocky Linux (MR)**. O objetivo é comprovar que, após a deteção de um ficheiro malicioso (EICAR) no diretório **`/home/formando`**, o Wazuh é capaz de correlacionar os eventos de **File Integrity Monitoring**, validar a ameaça através do **VirusTotal** e executar automaticamente a resposta ativa para remoção do ficheiro, garantindo simultaneamente evidência no **Rocky** e no **Wazuh Dashboard**.
 
 ### 5.4.1 Instalação do jq e criação do script
 
@@ -1236,7 +1236,7 @@ Para permitir o processamento correto das respostas em formato **JSON** devolvid
 
 **Nota:** na versão de Rocky instalada neste laboratório, o **jq já vem pré-instalado**, o que foi confirmado ao executar a instalação via dnf (não foi necessário instalar nada adicional).
 
-De seguida, foi criado o script **remove-threat.sh** no diretório /var/ossec/active-response/bin/, responsável por remover automaticamente o ficheiro identificado como malicioso e registar o resultado em log. Por fim, foram aplicadas permissões e ownership adequados ao script, garantindo que pode ser executado pelo serviço do Wazuh.
+De seguida, foi criado o script **remove-threat.sh** no diretório `/var/ossec/active-response/bin/`, responsável por remover automaticamente o ficheiro identificado como malicioso e registar o resultado em log. Por fim, foram aplicadas permissões e ownership adequados ao script, garantindo que pode ser executado pelo serviço do Wazuh.
 
 O script encontra-se no ponto 4 neste link pronto a ser copiado:
 
@@ -1253,14 +1253,14 @@ sudo chown root:wazuh /var/ossec/active-response/bin/remove-threat.sh
 
 
 ![](images/image91.png)
-***Figura 71 –** Validação do jq (já instalado) e aplicação de permissões e owner ao script /var/ossec/active-response/bin/remove-threat.sh.*
+***Figura 71 –** Validação do jq (já instalado) e aplicação de permissões e owner ao script `/var/ossec/active-response/bin/remove-threat.sh.`*
 
 ![](images/image92.png)
-***Figura 72 –** Rocky (MR): conteúdo do script /var/ossec/active-response/bin/remove-threat.sh.*
+***Figura 72 –** Rocky (MR): conteúdo do script `/var/ossec/active-response/bin/remove-threat.sh.`*
 
 ### 5.4.2 Teste para prova
 
-Para simular um ficheiro malicioso foi descarregado o ficheiro de teste **EICAR** para o diretório monitorizado **/home/formando** e pedido no enunciado. A prova foi feita de duas formas:
+Para simular um ficheiro malicioso foi descarregado o ficheiro de teste **EICAR** para o diretório monitorizado **`/home/formando`** e pedido no enunciado. A prova foi feita de duas formas:
 
 - **correlação local no Rocky** (eventos de criação e eliminação do ficheiro), e
 
@@ -1279,7 +1279,7 @@ sudo ausearch -f eicar.com
 O ausearch permite evidenciar os eventos do ficheiro com **timestamps** e as operações **CREATE** e **DELETE**, demonstrando localmente que o ficheiro foi criado e removido (chave wazuh_fim).
 
 ![](images/image93.png)
-***Figura 73 –** Download do eicar.com para /home/formando e correlação local com ausearch -f eicar.com, evidenciando eventos de **CREATE** e **DELETE** (key wazuh_fim) e timestamps.*
+***Figura 73 –** Download do eicar.com para `/home/formando` e correlação local com ausearch -f eicar.com, evidenciando eventos de **CREATE** e **DELETE** (key wazuh_fim) e timestamps.*
 
 2.  **Validação no Wazuh (Threat Hunting → Events)**, filtrando o agente **MR**, observando a sequência de eventos:
 
@@ -1292,15 +1292,15 @@ O ausearch permite evidenciar os eventos do ficheiro com **timestamps** e as ope
 ![](images/image94.png)
 ***Figura 74 –** Eventos no Wazuh (MR) a indicar: alerta do VirusTotal + execução do Active Response remove-threat.sh + evento “File deleted”.*
 
-3.  Ao abrir o **detalhe do alerta do VirusTotal**, confirma-se que o ficheiro foi classificado como malicioso e é apresentado o total de deteções e metadados relevantes (incluindo o caminho do ficheiro analisado em /home/formando/eicar.com).
+3.  Ao abrir o **detalhe do alerta do VirusTotal**, confirma-se que o ficheiro foi classificado como malicioso e é apresentado o total de deteções e metadados relevantes (incluindo o caminho do ficheiro analisado em `/home/formando/eicar.com`).
 
 ![](images/image95.png)
-***Figura 75 –** Detalhe do alerta VirusTotal no Wazuh com indicação do ficheiro /home/formando/eicar.com e número de positivos (deteções).*
+***Figura 75 –** Detalhe do alerta VirusTotal no Wazuh com indicação do ficheiro `/home/formando/eicar.com` e número de positivos (deteções).*
 
 4.  Por fim, ao abrir o **detalhe do evento de Active Response**, confirma-se que o programa executado foi o script active-response/bin/remove-threat.sh, comprovando a execução e o registo da ação no endpoint.
 
 ![](images/image96.png)
-***Figura 76 –** Detalhe do evento de Active Response com data.parameters.program = active-response/bin/remove-threat.sh e referência ao log /var/ossec/logs/active-responses.log.*
+***Figura 76 –** Detalhe do evento de Active Response com data.parameters.program = active-response/bin/remove-threat.sh e referência ao log `/var/ossec/logs/active-responses.log.`*
 
 **Resultados e conclusão Rocky:**
 
@@ -1540,7 +1540,7 @@ Documentação: <https://documentation.wazuh.com/current/proof-of-concept-guide/
 
 - log_format como **json** (uma vez que o Suricata escreve eventos estruturados em json);
 
-- location como **/var/log/suricata/eve.json**, que é o caminho padrão onde o Suricata regista alertas e eventos.
+- location como **`/var/log/suricata/eve.json`**, que é o caminho padrão onde o Suricata regista alertas e eventos.
 
 **Configuração aplicada no grupo Linux (Wazuh → Endpoint Groups → Linux):**
 
@@ -1606,7 +1606,7 @@ sudo nano /etc/suricata/suricata.yaml
 
 
 ![](images/image114.png)
-***Figura 94 –** Identificação da interface ens37 (IP 172.23.110.2) e acesso ao ficheiro /etc/suricata/suricata.yaml.*
+***Figura 94 –** Identificação da interface ens37 (IP 172.23.110.2) e acesso ao ficheiro `/etc/suricata/suricata.yaml.`*
 
 **Ajuste das variáveis HOME_NET e EXTERNAL_NET**
 
@@ -1627,7 +1627,7 @@ Foi confirmada a utilização do caminho padrão de regras do ficheiro **suricat
 
 **Configuração (excerto):**
 
-> *default-rule-path: /var/lib/suricata/rules*
+> *default-rule-path: `/var/lib/suricata/rules`*
 >
 > *rule-files:*
 >
@@ -1672,7 +1672,7 @@ Para comprovar que a configuração básica do Suricata funciona, foi realizado 
 
 (Kali) ping 172.23.110.2
 
-(Debian) tail -3 /var/log/suricata/fast.log
+(Debian) tail -3 `/var/log/suricata/fast.log`
 
 ![](images/image119.png)
 ***Figura 99 –** Kali: teste de conectividade com ping para o Debian (172.23.110.2).*
@@ -1786,14 +1786,14 @@ sudo systemctl status suricata
 
 **Ajuste das opções do daemon (interface)**
 
-No ficheiro /etc/sysconfig/suricata foi definido o arranque do Suricata com captura na interface **ens192**, garantindo que o serviço utiliza o NIC correto ao iniciar.
+No ficheiro `/etc/sysconfig/suricata` foi definido o arranque do Suricata com captura na interface **ens192**, garantindo que o serviço utiliza o NIC correto ao iniciar.
 
 **Configuração (excerto):**
 
 > *OPTIONS="-i ens192 --user suricata"*
 
 ![](images/image128.png)
-***Figura 108 –** Rocky via ssh (/etc/sysconfig/suricata): definição de OPTIONS="-i ens192 --user suricata" para captura na interface correta.*
+***Figura 108 –** Rocky via ssh (`/etc/sysconfig/suricata`): definição de OPTIONS="-i ens192 --user suricata" para captura na interface correta.*
 
 **Ajuste das variáveis HOME_NET e EXTERNAL_NET**
 
@@ -1911,7 +1911,7 @@ sudo auditctl -l
 
 .
 
-**-w /usr/bin/firewall-cmd**: cria uma “watch rule” para **vigiar** esse ficheiro/binário (o firewall-cmd do firewalld).
+**-w `/usr/bin/firewall-cmd`**: cria uma “watch rule” para **vigiar** esse ficheiro/binário (o firewall-cmd do firewalld).
 
 **-p x**: define a permissão/evento a monitorizar: **x = execução** (isto dispara quando alguém executa o firewall-cmd).
 
@@ -1937,14 +1937,14 @@ Para suportar os cenários de DoS e ZAP, foram criados dois VirtualHosts (um em 
 
 No **Debian**, o VirtualHost foi criado em:
 
-- /etc/apache2/sites-available/rodrigues.local.conf
+- `/etc/apache2/sites-available/rodrigues.local.conf`
 
 ![](images/image138.png)
 ***Figura 118 –** Debian (Apache2): VirtualHost **www.rodrigues.local** configurado.*
 
 No **Rocky**, o VirtualHost foi criado em:
 
-- /etc/httpd/conf.d/marcio.local.conf
+- `/etc/httpd/conf.d/marcio.local.conf`
 
 ![](images/image139.png)
 ***Figura 119 –** Rocky (httpd): VirtualHost [**www.marcio.local**](http://www.marcio.local) configurado.*
@@ -1970,7 +1970,7 @@ Neste laboratório, foi utilizado como base um decoder publicado pela Wazuh, esp
 
 Foi feita a preparação no **Wazuh-manager** através do ficheiro:
 
-**/var/ossec/etc/decoders/local_decoder.xml**
+**`/var/ossec/etc/decoders/local_decoder.xml`**
 
 O objectivo é garantir parsing correcto de logs JSON e a extração de campos essenciais (nomeadamente IPs), permitindo mais tarde aplicar regras e acções automáticas.
 
@@ -1979,7 +1979,7 @@ O objectivo é garantir parsing correcto de logs JSON e a extração de campos e
 
 **Integração com firewalld-drop (Active Response)**
 
-Para que o Wazuh consiga aplicar bloqueios em hosts que usam *firewalld* (Debian e Rocky), foi preparada a configuração do comando **firewalld-drop** no ficheiro **/var/ossec/etc/ossec.conf.  
+Para que o Wazuh consiga aplicar bloqueios em hosts que usam *firewalld* (Debian e Rocky), foi preparada a configuração do comando **firewalld-drop** no ficheiro **`/var/ossec/etc/ossec.conf.`  
 **Por defeito, os agentes já contêm este script (firewalld-drop) na sua diretoria de active response.
 
 Isto permite que, nas secções seguintes, quando o bloco active response propriamente dito for adicionado, as regras do Wazuh possam acionar automaticamente o script apropriado para bloquear o IP atacante na firewall do agente
@@ -2025,7 +2025,7 @@ Para evitar excesso de alertas repetidos no Wazuh durante a execução de scans,
 
 **Para efeitos de prova, e visto que a configuração é a mesma tanto para o Debian como para o Rocky, apenas mostro nas imagens 124 e 125 a configuração no Debian. Exactamente o mesmo foi realizado no Rocky.**
 
-O ficheiro threshold está localizado em **/etc/suricata/threshold.config.**
+O ficheiro threshold está localizado em **`/etc/suricata/threshold.config.`**
 
 ![](images/image144.png)
 ***Figura 124 –** Debian: Configuração de thresholds no Suricata para reduzir alertas repetitivos do Nmap Scripting Engine (1 alerta por 60s por IP de origem).*
@@ -2048,7 +2048,7 @@ O ficheiro threshold está localizado em **/etc/suricata/threshold.config.**
 
 - **count 1, seconds 60**: permite **no máximo 1 alerta a cada 60 segundos** (por IP de origem) para essa assinatura.
 
-Garantir que a linha threshold-file não está comentada e que aponta para a localização do ficheiro **/etc/suricata/threshold.config.**
+Garantir que a linha threshold-file não está comentada e que aponta para a localização do ficheiro **`/etc/suricata/threshold.config.`**
 
 ![](images/image145.png)
 ***Figura 125 –** Debian: Referência ao threshold.config no suricata.yaml através do parâmetro threshold-file.*
@@ -2087,13 +2087,13 @@ Como o enunciado exige um comportamento **individualizado por alvo**, foram cria
 
 **Diferença entre as duas**
 
-- **Regra id="100204"**
+- **Regra `id="100204"`**
 
   - **dest_ip**: 172.23.110.3
 
   - Descrição: “detetado no Rocky (block 10 minutes)”
 
-- **Regra id="100205"**
+- **Regra `id="100205"`**
 
   - **dest_ip**: 172.23.110.2
 
@@ -2254,15 +2254,15 @@ Para evitar o excesso de ruído criado com uma imensidão de alertas (porque par
 
 - *`<if_matched_group>suricata</if_matched_group>`*: só avalia eventos que já foram classificados como Suricata pelo pipeline/decoder do Wazuh.
 
-- *\<field name="alert.signature_id"\>...\</field\>*: limita a deteção às assinaturas observadas anteriormente durante o primeiro ataque (signature_id mais frequentes no período de DoS).
+- *`<field `name="alert.signature_id"`>`...`</field>`*: limita a deteção às assinaturas observadas anteriormente durante o primeiro ataque (signature_id mais frequentes no período de DoS).
 
-- *\<field name="dest_ip"\>...\</field\>:* garante comportamento individualizado por alvo (Rocky vs Debian).
+- *`<field `name="dest_ip"`>`...`</field>`:* garante comportamento individualizado por alvo (Rocky vs Debian).
 
-- \<same_source_ip/\>: obriga a que a contagem (frequency/timeframe) seja por **mesmo IP de origem**, evitando misturar fontes diferentes.
+- `<same_source_ip/>`: obriga a que a contagem (frequency/timeframe) seja por **mesmo IP de origem**, evitando misturar fontes diferentes.
 
-- *frequency="100" timeframe="60":* apenas dispara se forem observados **100 alertas em 60 segundos** (limiar típico para reduzir falsos positivos e evitar disparos por ruído).
+- *`frequency="100" timeframe="60"`:* apenas dispara se forem observados **100 alertas em 60 segundos** (limiar típico para reduzir falsos positivos e evitar disparos por ruído).
 
-- *ignore="1800" / ignore="2400"* após disparar, a regra entra em “cooldown” durante **1800s (30 min)** no Rocky e **2400s (40 min)** no Debian, impedindo múltiplos disparos repetidos.
+- *`ignore="1800"` / `ignore="2400"`* após disparar, a regra entra em “cooldown” durante **1800s (30 min)** no Rocky e **2400s (40 min)** no Debian, impedindo múltiplos disparos repetidos.
 
 **Nota:** neste cenário, o ignore funciona como “janela de supressão” (cooldown) no Wazuh, enquanto o bloqueio efetivo (tempo) é garantido pelo timeout do active response (configurado no ossec.conf, irei mostrar de seguida) com os mesmos valores. Esta supressão só acontece se o ip de origem do ataque for o mesmo; não inibe a regra de disparar novamente e posterior bloqueio de IP, se voltar a acontecer um ataque com uma origem diferente na janela de tempo da supressão do alerta.
 
@@ -2297,7 +2297,7 @@ Depois de criadas as regras de deteção, foi configurado o **active response** 
 - rules_id 100302 com timeout 2400 → **40 minutos** (Debian)
 
 ![](images/image158.png)
-***Figura 138 –** Wazuh-manager (ossec.conf): adição dos blocos \<active-response\> para executar firewalld-drop com timeouts de 30min (Rocky) e 40min (Debian).*
+***Figura 138 –** Wazuh-manager (ossec.conf): adição dos blocos `<active-response>` para executar firewalld-drop com timeouts de 30min (Rocky) e 40min (Debian).*
 
 **Excerto (ossec.conf):**
 
@@ -2505,7 +2505,7 @@ A análise do tráfego gerado pelo ZAP mostrou padrões claros de **enumeração
 
 Nesta fase, foi aplicada **a mesma configuração** do Suricata em **cada agente** (Rocky e Debian), criando uma regra local (local.rules) para detetar padrões típicos de **web scan/fuzzing** gerados pelo OWASP ZAP. O objetivo foi produzir um alerta consistente no Suricata (SID próprio), que depois pode ser usado pelo Wazuh para correlação e Active Response.
 
-Para detetar o padrão do ZAP (scan/fuzzing), foi criada uma regra em /var/lib/suricata/rules/local.rules com as seguintes características:
+Para detetar o padrão do ZAP (scan/fuzzing), foi criada uma regra em `/var/lib/suricata/rules/local.rules` com as seguintes características:
 
 - **Condição principal**: tráfego HTTP em direção ao servidor (flow to_server, established);
 
@@ -2660,11 +2660,11 @@ Foram criadas duas regras no local_rules.xml, uma para cada servidor, garantindo
 - ***`<if_matched_group>suricata</if_matched_group>`***  
   Garante que o Wazuh só avalia eventos que já foram identificados como alertas do Suricata.
 
-- ***\<field name="alert.signature_id"\>^910040\$\</field\>***
+- ***`<field `name="alert.signature_id"`>`^910040\$`</field>`***
 
 > Seleciona **apenas** os alertas com o SID criado no Suricata (910040), ou seja, o alerta “LOCAL ZAP-like web scan/fuzzing…”.
 
-- ***\<field name="dest_ip"\>...\</field\>***
+- ***`<field `name="dest_ip"`>`...`</field>`***
 
 > Faz o “split” por alvo: se o scan for contra o **Rocky**, dispara 100401; se for contra o **Debian**, dispara 100402.
 
@@ -2673,14 +2673,14 @@ Foram criadas duas regras no local_rules.xml, uma para cada servidor, garantindo
 
 #### Active Response no Wazuh-manager (ossec.conf)
 
-Após criar as regras, foram adicionados dois blocos de *\<active-response\>* no ossec.conf do manager, ambos a usar o comando **firewalld-drop** (bloqueio via firewalld/rich-rule), mas com timeouts diferentes conforme o enunciado:
+Após criar as regras, foram adicionados dois blocos de *`<active-response>`* no ossec.conf do manager, ambos a usar o comando **firewalld-drop** (bloqueio via firewalld/rich-rule), mas com timeouts diferentes conforme o enunciado:
 
 - rules_id 100401 com timeout 3600 → **1 hora** (Rocky)
 
 - rules_id 100402 com timeout 7200 → **2 horas** (Debian)
 
 ![](images/image174.png)
-***Figura 154 –** Wazuh-manager (ossec.conf): blocos \<active-response\> para firewalld-drop com timeouts de **3600s (1h)** e **7200s (2h)**, associados às regras 100401/100402.*
+***Figura 154 –** Wazuh-manager (ossec.conf): blocos `<active-response>` para firewalld-drop com timeouts de **3600s (1h)** e **7200s (2h)**, associados às regras 100401/100402.*
 
 **Excerto (ossec.conf):**
 
