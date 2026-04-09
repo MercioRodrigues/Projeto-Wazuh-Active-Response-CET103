@@ -2883,11 +2883,11 @@ Ao longo deste projeto, mantive sempre a mesma disciplina de validação e audit
 
 19. OWASP. **Zed Attack Proxy (ZAP) – Getting Started**. Disponível em: [https://www.zaproxy.org/getting-started/](https://www.zaproxy.org/getting-started/?utm_source=chatgpt.com)
 
-**Threat intelligence**
+### Threat intelligence
 
 20. **VirusTotal site oficial**. Disponível em: <https://www.virustotal.com/>
 
-**Comandos e manuais de suporte (Linux/Windows tooling usado no projeto)**
+### Comandos e manuais de suporte (Linux/Windows tooling usado no projeto)
 
 21. Linux Audit Project. **audit-userspace** (repositório oficial). Disponível em: [https://github.com/linux-audit/audit-userspace](https://github.com/linux-audit/audit-userspace?utm_source=chatgpt.com)
 
