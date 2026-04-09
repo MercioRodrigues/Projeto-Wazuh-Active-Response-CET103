@@ -4,95 +4,95 @@
 - [Introdução](#introdução)
 - [Objetivos](#objetivos)
 - [1. Diagrama de Rede](#diagrama-de-rede)
-- [1.1 Dispositivos na Rede](#dispositivos-na-rede)
-- [Identificação de IPs internos, hostnames](#identificação-de-ips-internos-hostnames)
-- [Inventário do laboratório (rede IntNet)](#inventário-do-laboratório-rede-intnet)
+  - [1.1 Dispositivos na Rede](#dispositivos-na-rede)
+      - [Identificação de IPs internos, hostnames](#identificação-de-ips-internos-hostnames)
+      - [Inventário do laboratório (rede IntNet)](#inventário-do-laboratório-rede-intnet)
 - [2. Wazuh](#wazuh)
-- [2.1 O que é o Wazuh?](#o-que-é-o-wazuh)
-- [2.1.1 Como funciona (arquitetura e fluxo de dados)](#como-funciona-arquitetura-e-fluxo-de-dados)
-- [2.2 Para que serve (no meu projeto)](#para-que-serve-no-meu-projeto)
+  - [2.1 O que é o Wazuh?](#o-que-é-o-wazuh)
+    - [2.1.1 Como funciona (arquitetura e fluxo de dados)](#como-funciona-arquitetura-e-fluxo-de-dados)
+  - [2.2 Para que serve (no meu projeto)](#para-que-serve-no-meu-projeto)
 - [3. Instalação do Wazuh](#instalação-do-wazuh)
-- [3.1. Wazuh Server (rodriguesm)](#wazuh-server-rodriguesm)
-- [3.2. Criação de grupos](#criação-de-grupos)
-- [3.3. Instalação dos Wazuh Agents](#instalação-dos-wazuh-agents)
-- [3.3.1. Debian (Mrodrigues)](#debian-mrodrigues)
-- [3.3.2. Rocky (MR)](#rocky-mr)
-- [3.3.3. Windows 10 (MarcioRodrigues)](#windows-10-marciorodrigues)
+  - [3.1. Wazuh Server (rodriguesm)](#wazuh-server-rodriguesm)
+  - [3.2. Criação de grupos](#criação-de-grupos)
+  - [3.3. Instalação dos Wazuh Agents](#instalação-dos-wazuh-agents)
+    - [3.3.1. Debian (Mrodrigues)](#debian-mrodrigues)
+    - [3.3.2. Rocky (MR)](#rocky-mr)
+    - [3.3.3. Windows 10 (MarcioRodrigues)](#windows-10-marciorodrigues)
 - [4. FIM – File Integrity Monitoring](#fim-file-integrity-monitoring)
-- [4.1. Instalar/activar o Audit e preparar o modo whodata](#instalaractivar-o-audit-e-preparar-o-modo-whodata)
-- [4.1.1. Instalar no Debian (Mrodrigues)](#instalar-no-debian-mrodrigues)
-- [4.1.2. Instalar no Rocky (MR)](#instalar-no-rocky-mr)
-- [4.1.3. Ativar no Windows 10 (MarcioRodrigues)](#ativar-no-windows-10-marciorodrigues)
-- [4.2. Configuração no Wazuh Server (via grupos)](#configuração-no-wazuh-server-via-grupos)
-- [4.3. Testes e Provas](#testes-e-provas)
-- [4.3.1 Debian](#debian)
-- [4.3.2 Rocky](#rocky)
-- [4.3.3 Windows](#windows)
+  - [4.1. Instalar/activar o Audit e preparar o modo whodata](#instalaractivar-o-audit-e-preparar-o-modo-whodata)
+    - [4.1.1. Instalar no Debian (Mrodrigues)](#instalar-no-debian-mrodrigues)
+    - [4.1.2. Instalar no Rocky (MR)](#instalar-no-rocky-mr)
+    - [4.1.3. Ativar no Windows 10 (MarcioRodrigues)](#ativar-no-windows-10-marciorodrigues)
+  - [4.2. Configuração no Wazuh Server (via grupos)](#configuração-no-wazuh-server-via-grupos)
+  - [4.3. Testes e Provas](#testes-e-provas)
+    - [4.3.1 Debian](#debian)
+    - [4.3.2 Rocky](#rocky)
+    - [4.3.3 Windows](#windows)
 - [5. Active Response com Virustotal](#active-response-com-virustotal)
-- [5.1. O que é o VirusTotal?](#o-que-é-o-virustotal)
-- [5.2 Configurações no Wazuh Server](#configurações-no-wazuh-server)
-- [5.2.1 Criação de Local Rules](#criação-de-local-rules)
-- [5.2.2 Edição do ficheiro de configuração ossec.conf](#edição-do-ficheiro-de-configuração-ossec.conf)
-- [5.3 Debian Active Response](#debian-active-response)
-- [5.3.1 Instalação do jq](#instalação-do-jq)
-- [5.3.2 Criação do script para Active Response](#criação-do-script-para-active-response)
-- [5.3.3 Testes para prova](#testes-para-prova)
-- [5.4 Rocky Active Response](#rocky-active-response)
-- [5.4.1 Instalação do jq e criação do script](#instalação-do-jq-e-criação-do-script)
-- [5.4.2 Teste para prova](#teste-para-prova)
-- [5.5 Windows Active Response](#windows-active-response)
-- [5.5.1 Instalação de Python e criação do script](#instalação-de-python-e-criação-do-script)
-- [5.5.2 Testes para Prova](#testes-para-prova-1)
+  - [5.1. O que é o VirusTotal?](#o-que-é-o-virustotal)
+  - [5.2 Configurações no Wazuh Server](#configurações-no-wazuh-server)
+    - [5.2.1 Criação de Local Rules](#criação-de-local-rules)
+    - [5.2.2 Edição do ficheiro de configuração ossec.conf](#edição-do-ficheiro-de-configuração-ossec.conf)
+  - [5.3 Debian Active Response](#debian-active-response)
+    - [5.3.1 Instalação do jq](#instalação-do-jq)
+    - [5.3.2 Criação do script para Active Response](#criação-do-script-para-active-response)
+    - [5.3.3 Testes para prova](#testes-para-prova)
+  - [5.4 Rocky Active Response](#rocky-active-response)
+    - [5.4.1 Instalação do jq e criação do script](#instalação-do-jq-e-criação-do-script)
+    - [5.4.2 Teste para prova](#teste-para-prova)
+  - [5.5 Windows Active Response](#windows-active-response)
+    - [5.5.1 Instalação de Python e criação do script](#instalação-de-python-e-criação-do-script)
+    - [5.5.2 Testes para Prova](#testes-para-prova-1)
 - [6. Active Response com Suricata](#active-response-com-suricata)
-- [6.1 O que é o Suricata](#o-que-é-o-suricata)
-- [6.2 Instalação e Configuração Suricata](#instalação-e-configuração-suricata)
-- [6.2.1 Integração no Grupo de Agentes Linux](#integração-no-grupo-de-agentes-linux)
-- [6.2.2 Instalação e Configuração Suricata no Debian](#instalação-e-configuração-suricata-no-debian)
-- [Instalação do Suricata (Debian)](#instalação-do-suricata-debian)
-- [Atualização de regras (suricata-update)](#atualização-de-regras-suricata-update)
-- [Identificação da interface de rede e edição do ficheiro de configuração](#identificação-da-interface-de-rede-e-edição-do-ficheiro-de-configuração)
-- [Teste rápido de funcionamento](#teste-rápido-de-funcionamento)
-- [6.2.3 Instalação e Configuração Suricata no Rocky](#instalação-e-configuração-suricata-no-rocky)
-- [Instalação do Suricata](#instalação-do-suricata)
-- [Atualização de regras (suricata-update)](#atualização-de-regras-suricata-update-1)
-- [Identificação da interface e configuração](#identificação-da-interface-e-configuração)
-- [Teste de funcionamento e validação local (fast.log)](#teste-de-funcionamento-e-validação-local-fast.log)
-- [6.3 Preparação para os cenários propostos](#preparação-para-os-cenários-propostos)
-- [6.3.1 Preparação dos Agentes](#preparação-dos-agentes)
-- [Instalação do firewalld no Debian (uniformização do cenário)](#instalação-do-firewalld-no-debian-uniformização-do-cenário)
-- [Criação dos sites conforme o enunciado](#criação-dos-sites-conforme-o-enunciado)
-- [6.3.2 Preparação do servidor Wazuh](#preparação-do-servidor-wazuh)
-- [6.4 Active response ao Nmap](#active-response-ao-nmap)
-- [6.4.1 O que é o Nmap](#o-que-é-o-nmap)
-- [6.4.2 Configuração do cenário de testes](#configuração-do-cenário-de-testes)
-- [Redução de “ruído” no Suricata (thresholds).](#redução-de-ruído-no-suricata-thresholds.)
-- [Regras no Wazuh (deteção específica por destino)](#regras-no-wazuh-deteção-específica-por-destino)
-- [Active response no Wazuh Manager (ossec.conf)](#active-response-no-wazuh-manager-ossec.conf)
-- [6.4.3 Testes e provas](#testes-e-provas-1)
-- [Execução do scan (Kali)](#execução-do-scan-kali)
-- [Evidência no Wazuh (alerta + ação)](#evidência-no-wazuh-alerta-ação)
-- [Prova do bloqueio local (auditoria do firewalld)](#prova-do-bloqueio-local-auditoria-do-firewalld)
-- [6.5 Active response a um ataque DOS](#active-response-a-um-ataque-dos)
-- [6.5.1 O que é um ataque DOS](#o-que-é-um-ataque-dos)
-- [6.5.2 Instalação e primeiro uso de GoldenEye](#instalação-e-primeiro-uso-de-goldeneye)
-- [Captura dos primeiros eventos no Wazuh](#captura-dos-primeiros-eventos-no-wazuh)
-- [6.5.3 Criação de regra no Wazuh](#criação-de-regra-no-wazuh)
-- [Regras no Wazuh (correlação por destino)](#regras-no-wazuh-correlação-por-destino)
-- [6.5.4 Active response no Wazuh Manager (ossec.conf)](#active-response-no-wazuh-manager-ossec.conf-1)
-- [6.5.5 Testes finais e Provas](#testes-finais-e-provas)
-- [Validação no Wazuh (threat hunting)](#validação-no-wazuh-threat-hunting)
-- [Validação Local (Agentes)](#validação-local-agentes)
-- [6.6 Active Response a um scan ZAP](#active-response-a-um-scan-zap)
-- [6.6.1 O que é um Web Scan (ex.: ZAP)](#o-que-é-um-web-scan-ex.-zap)
-- [6.6.2 Instalação e primeiro Scan do ZAP](#instalação-e-primeiro-scan-do-zap)
-- [6.6.3 Criação de regra no Suricata dos Agentes.](#criação-de-regra-no-suricata-dos-agentes.)
-- [Confirmação no Wazuh (Threat Hunting) de que a regra dispara](#confirmação-no-wazuh-threat-hunting-de-que-a-regra-dispara)
-- [6.6.4 Criação de regras Wazuh para Active Response](#criação-de-regras-wazuh-para-active-response)
-- [Active Response no Wazuh-manager (ossec.conf)](#active-response-no-wazuh-manager-ossec.conf-2)
-- [6.6.5 Testes finais e Prova](#testes-finais-e-prova)
-- [Execução do scan e criação de evidência (Kali/OWASP ZAP)](#execução-do-scan-e-criação-de-evidência-kaliowasp-zap)
-- [Confirmação no Wazuh](#confirmação-no-wazuh)
-- [Prova local no Rocky e no Debian (auditd)](#prova-local-no-rocky-e-no-debian-auditd)
+  - [6.1 O que é o Suricata](#o-que-é-o-suricata)
+  - [6.2 Instalação e Configuração Suricata](#instalação-e-configuração-suricata)
+    - [6.2.1 Integração no Grupo de Agentes Linux](#integração-no-grupo-de-agentes-linux)
+    - [6.2.2 Instalação e Configuração Suricata no Debian](#instalação-e-configuração-suricata-no-debian)
+      - [Instalação do Suricata (Debian)](#instalação-do-suricata-debian)
+      - [Atualização de regras (suricata-update)](#atualização-de-regras-suricata-update)
+      - [Identificação da interface de rede e edição do ficheiro de configuração](#identificação-da-interface-de-rede-e-edição-do-ficheiro-de-configuração)
+      - [Teste rápido de funcionamento](#teste-rápido-de-funcionamento)
+    - [6.2.3 Instalação e Configuração Suricata no Rocky](#instalação-e-configuração-suricata-no-rocky)
+      - [Instalação do Suricata](#instalação-do-suricata)
+      - [Atualização de regras (suricata-update)](#atualização-de-regras-suricata-update-1)
+      - [Identificação da interface e configuração](#identificação-da-interface-e-configuração)
+      - [Teste de funcionamento e validação local (fast.log)](#teste-de-funcionamento-e-validação-local-fast.log)
+  - [6.3 Preparação para os cenários propostos](#preparação-para-os-cenários-propostos)
+    - [6.3.1 Preparação dos Agentes](#preparação-dos-agentes)
+      - [Instalação do firewalld no Debian (uniformização do cenário)](#instalação-do-firewalld-no-debian-uniformização-do-cenário)
+      - [Criação dos sites conforme o enunciado](#criação-dos-sites-conforme-o-enunciado)
+    - [6.3.2 Preparação do servidor Wazuh](#preparação-do-servidor-wazuh)
+  - [6.4 Active response ao Nmap](#active-response-ao-nmap)
+    - [6.4.1 O que é o Nmap](#o-que-é-o-nmap)
+    - [6.4.2 Configuração do cenário de testes](#configuração-do-cenário-de-testes)
+      - [Redução de “ruído” no Suricata (thresholds).](#redução-de-ruído-no-suricata-thresholds.)
+      - [Regras no Wazuh (deteção específica por destino)](#regras-no-wazuh-deteção-específica-por-destino)
+      - [Active response no Wazuh Manager (ossec.conf)](#active-response-no-wazuh-manager-ossec.conf)
+    - [6.4.3 Testes e provas](#testes-e-provas-1)
+      - [Execução do scan (Kali)](#execução-do-scan-kali)
+      - [Evidência no Wazuh (alerta + ação)](#evidência-no-wazuh-alerta-ação)
+      - [Prova do bloqueio local (auditoria do firewalld)](#prova-do-bloqueio-local-auditoria-do-firewalld)
+  - [6.5 Active response a um ataque DOS](#active-response-a-um-ataque-dos)
+    - [6.5.1 O que é um ataque DOS](#o-que-é-um-ataque-dos)
+    - [6.5.2 Instalação e primeiro uso de GoldenEye](#instalação-e-primeiro-uso-de-goldeneye)
+      - [Captura dos primeiros eventos no Wazuh](#captura-dos-primeiros-eventos-no-wazuh)
+    - [6.5.3 Criação de regra no Wazuh](#criação-de-regra-no-wazuh)
+      - [Regras no Wazuh (correlação por destino)](#regras-no-wazuh-correlação-por-destino)
+    - [6.5.4 Active response no Wazuh Manager (ossec.conf)](#active-response-no-wazuh-manager-ossec.conf-1)
+    - [6.5.5 Testes finais e Provas](#testes-finais-e-provas)
+      - [Validação no Wazuh (threat hunting)](#validação-no-wazuh-threat-hunting)
+      - [Validação Local (Agentes)](#validação-local-agentes)
+  - [6.6 Active Response a um scan ZAP](#active-response-a-um-scan-zap)
+    - [6.6.1 O que é um Web Scan (ex.: ZAP)](#o-que-é-um-web-scan-ex.-zap)
+    - [6.6.2 Instalação e primeiro Scan do ZAP](#instalação-e-primeiro-scan-do-zap)
+    - [6.6.3 Criação de regra no Suricata dos Agentes.](#criação-de-regra-no-suricata-dos-agentes.)
+      - [Confirmação no Wazuh (Threat Hunting) de que a regra dispara](#confirmação-no-wazuh-threat-hunting-de-que-a-regra-dispara)
+    - [6.6.4 Criação de regras Wazuh para Active Response](#criação-de-regras-wazuh-para-active-response)
+      - [Active Response no Wazuh-manager (ossec.conf)](#active-response-no-wazuh-manager-ossec.conf-2)
+    - [6.6.5 Testes finais e Prova](#testes-finais-e-prova)
+      - [Execução do scan e criação de evidência (Kali/OWASP ZAP)](#execução-do-scan-e-criação-de-evidência-kaliowasp-zap)
+      - [Confirmação no Wazuh](#confirmação-no-wazuh)
+      - [Prova local no Rocky e no Debian (auditd)](#prova-local-no-rocky-e-no-debian-auditd)
 - [Conclusão](#conclusão)
 - [Bibliografia / Webgrafia](#bibliografia-webgrafia)
 
@@ -315,7 +315,10 @@ sudo systemctl restart wazuh-manager
 
 **Alteração aplicada no ficheiro /var/ossec/etc/ossec.conf:**
 
-*\<logall\>yes\</logall\>*
+```xml
+<logall>yes</logall>
+```
+
 
 ![](images/image15.png)
 
@@ -323,7 +326,7 @@ sudo systemctl restart wazuh-manager
 
 ![](images/image16.png)
 
-**Figura 14 —** Configuração do Wazuh Manager: ativação de \<logall\>yes\</logall\> em /var/ossec/etc/ossec.conf.
+**Figura 14 —** Configuração do Wazuh Manager: ativação de `<logall>yes</logall>` em /var/ossec/etc/ossec.conf.
 
 ## 3.2. Criação de grupos
 
@@ -675,37 +678,25 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
     - **report_changes="yes"** (para guardar diffs quando aplicável)
 
-\<agent_config name="MR"\>
+```xml
+<agent_config name="MR">
+<syscheck>
+<directories check_all="yes" whodata="yes" report_changes="yes">/home/formando</directories>
+<whodata>
+<provider>audit</provider>
+</whodata>
+</syscheck>
+</agent_config>
+<agent_config name="Mrodrigues">
+<syscheck>
+<directories check_all="yes" whodata="yes" report_changes="yes">/home/formando/Downloads</directories>
+<whodata>
+<provider>audit</provider>
+</whodata>
+</syscheck>
+</agent_config>
+```
 
-\<syscheck\>
-
-\<directories check_all="yes" whodata="yes" report_changes="yes"\>/home/formando\</directories\>
-
-\<whodata\>
-
-\<provider\>audit\</provider\>
-
-\</whodata\>
-
-\</syscheck\>
-
-\</agent_config\>
-
-\<agent_config name="Mrodrigues"\>
-
-\<syscheck\>
-
-\<directories check_all="yes" whodata="yes" report_changes="yes"\>/home/formando/Downloads\</directories\>
-
-\<whodata\>
-
-\<provider\>audit\</provider\>
-
-\</whodata\>
-
-\</syscheck\>
-
-\</agent_config\>
 
 ![](images/image46.png)
 
@@ -719,15 +710,14 @@ Utilizei os **grupos criados na secção 3.2** para aplicar configurações de F
 
 4.  No grupo **Windows**, editei a configuração e defini a monitorização para todos os utilizadores locais com wildcard (ver Figura 28).
 
-\<agent_config os="Windows"\>
+```xml
+<agent_config os="Windows">
+<syscheck>
+<directories whodata="yes" report_changes="yes">C:\Users\\\Documents</directories>
+</syscheck>
+</agent_config>
+```
 
-\<syscheck\>
-
-\<directories whodata="yes" report_changes="yes"\>C:\Users\\\Documents\</directories\>
-
-\</syscheck\>
-
-\</agent_config\>
 
 ![](images/image48.png)
 
@@ -1082,31 +1072,23 @@ Para suportar o fluxo de deteção e resposta associado ao VirusTotal, foram cri
 
 **Excerto das regras adicionadas (local_rules.xml):**
 
-\<group name="virustotal,"\>
+```xml
+<group name="virustotal,">
+<rule id="100002" level="12">
+<if_sid>657</if_sid>
+<match>Successfully removed threat</match>
+<description>\$(parameters.program) removed threat located at \$(parameters.alert.data.virustotal.source.file)</description>
+</rule>
+<rule id="100003" level="12">
+<if_sid>657</if_sid>
+<match>Error removing threat</match>
+<description>Error removing threat located at \$(parameters.alert.data.virustotal.source.file)</description>
+</rule>
+</group>
+```
 
-\<rule id="100002" level="12"\>
 
-\<if_sid\>657\</if_sid\>
-
-\<match\>Successfully removed threat\</match\>
-
-\<description\>\$(parameters.program) removed threat located at \$(parameters.alert.data.virustotal.source.file)\</description\>
-
-\</rule\>
-
-\<rule id="100003" level="12"\>
-
-\<if_sid\>657\</if_sid\>
-
-\<match\>Error removing threat\</match\>
-
-\<description\>Error removing threat located at \$(parameters.alert.data.virustotal.source.file)\</description\>
-
-\</rule\>
-
-\</group\>
-
-Estas duas regras estão no grupo **virustotal** e funcionam como “regras de detalhe” por cima da **regra 657** (\<if_sid\>657\</if_sid\>), ou seja, só disparam quando o Wazuh já identificou um evento de **Active Response** (tipicamente uma ação com command **add** ou **delete**).
+Estas duas regras estão no grupo **virustotal** e funcionam como “regras de detalhe” por cima da **regra 657** (`<if_sid>657</if_sid>`), ou seja, só disparam quando o Wazuh já identificou um evento de **Active Response** (tipicamente uma ação com command **add** ou **delete**).
 
 - **Regra 100002 (level 12):** quando o log contém **Successfully removed threat**, considera que a ação de resposta foi bem sucedida e gera um alerta crítico a indicar qual o **programa/script** que executou a ação (\$(parameters.program)) e o **ficheiro** associado no contexto do VirusTotal (\$(parameters.alert.data.virustotal.source.file)).
 
@@ -1126,49 +1108,31 @@ Em seguida foi configurada a integração com o VirusTotal e a **Active Response
 
 **Excerto das Configurações:**
 
-\<command\>
+```xml
+<command>
+<name>remove-threat</name>
+<executable>remove-threat.sh</executable>
+<timeout_allowed>no</timeout_allowed>
+</command>
+<command>
+<name>remove-threat-windows</name>
+<executable>remove-threat.exe</executable>
+<timeout_allowed>no</timeout_allowed>
+</command>
+<active-response>
+<disabled>no</disabled>
+<command>remove-threat</command>
+<location>local</location>
+<rules_id>87105</rules_id>
+</active-response>
+<active-response>
+<disabled>no</disabled>
+<command>remove-threat-windows</command>
+<location>local</location>
+<rules_id>87105</rules_id>
+</active-response>
+```
 
-\<name\>remove-threat\</name\>
-
-\<executable\>remove-threat.sh\</executable\>
-
-\<timeout_allowed\>no\</timeout_allowed\>
-
-\</command\>
-
-\<command\>
-
-\<name\>remove-threat-windows\</name\>
-
-\<executable\>remove-threat.exe\</executable\>
-
-\<timeout_allowed\>no\</timeout_allowed\>
-
-\</command\>
-
-\<active-response\>
-
-\<disabled\>no\</disabled\>
-
-\<command\>remove-threat\</command\>
-
-\<location\>local\</location\>
-
-\<rules_id\>87105\</rules_id\>
-
-\</active-response\>
-
-\<active-response\>
-
-\<disabled\>no\</disabled\>
-
-\<command\>remove-threat-windows\</command\>
-
-\<location\>local\</location\>
-
-\<rules_id\>87105\</rules_id\>
-
-\</active-response\>
 
 Estas configurações criam dois comandos de **Active Response**:
 
@@ -1192,17 +1156,15 @@ Como nota, a regra 87105 gera um alerta crítico (level 12) quando, a partir da 
 
 **Excerto (integração VirusTotal):**
 
-\<integration\>
+```xml
+<integration>
+<name>virustotal</name>
+<api_key>...</api_key>
+<group>syscheck</group>
+<alert_format>json</alert_format>
+</integration>
+```
 
-\<name\>virustotal\</name\>
-
-\<api_key\>...\</api_key\>
-
-\<group\>syscheck\</group\>
-
-\<alert_format\>json\</alert_format\>
-
-\</integration\>
 
 7.  Por fim, foi reiniciado o serviço do Manager para garantir aplicação imediata das alterações feitas ao ossec.conf.
 
@@ -1687,17 +1649,15 @@ Documentação: <https://documentation.wazuh.com/current/proof-of-concept-guide/
 
 **Configuração aplicada no grupo Linux (Wazuh → Endpoint Groups → Linux):**
 
-*\<agent_config OS="Linux"\>*
+```xml
+<agent_config OS="Linux">
+<localfile>
+<log_format>json</log_format>
+<location>/var/log/suricata/eve.json</location>
+</localfile>
+</agent_config>
+```
 
-*\<localfile\>*
-
-*\<log_format\>json\</log_format\>*
-
-*\<location\>/var/log/suricata/eve.json\</location\>*
-
-*\</localfile\>*
-
-*\</agent_config\>*
 
 ![](images/image111.png)
 
@@ -2237,7 +2197,10 @@ Garantir que a linha threshold-file não está comentada e que aponta para a loc
 
 Se um mesmo IP de origem disparar a regra 2009358 (ou 2009359) muitas vezes num minuto, o Suricata **regista só o primeiro alerta** e **corta o “spam”** dos seguintes durante 60s. Depois desse período, pode voltar a registar 1 novo alerta.
 
+```xml
 <u>**Nota:** isto **não desativa** a deteção — apenas reduz a repetição de alertas.</u>
+```
+
 
 ####  Regras no Wazuh (deteção específica por destino)
 
@@ -2441,7 +2404,7 @@ Para evitar o excesso de ruído criado com uma imensidão de alertas (porque par
 
 **O que estas regras fazem (explicação dos campos):**
 
-- *\<if_matched_group\>suricata\</if_matched_group\>*: só avalia eventos que já foram classificados como Suricata pelo pipeline/decoder do Wazuh.
+- *`<if_matched_group>suricata</if_matched_group>`*: só avalia eventos que já foram classificados como Suricata pelo pipeline/decoder do Wazuh.
 
 - *\<field name="alert.signature_id"\>...\</field\>*: limita a deteção às assinaturas observadas anteriormente durante o primeiro ataque (signature_id mais frequentes no período de DoS).
 
@@ -2457,37 +2420,25 @@ Para evitar o excesso de ruído criado com uma imensidão de alertas (porque par
 
 **Excerto (local_rules.xml):**
 
-*\<group name="local,suricata,"\>*
+```xml
+<group name="local,suricata,">
+<rule id="100301" level="12" frequency="100" timeframe="60" ignore="1800">
+<if_matched_group>suricata</if_matched_group>
+<field name="alert.signature_id">^2210036\$\|^2210045\$\|^2210046\$\|^2210035\$</field>
+<field name="dest_ip">^172\\23\\110\\3\$</field>
+<same_source_ip/>
+<description>DOS: Origin IP \$(src_ip) blocked for 30 minutes on Rocky due to a possible DOS attack</description>
+</rule>
+<rule id="100302" level="12" frequency="100" timeframe="60" ignore="2400">
+<if_matched_group>suricata</if_matched_group>
+<field name="alert.signature_id">^2210036\$\|^2210045\$\|^2210046\$\|^2210035\$</field>
+<field name="dest_ip">^172\\23\\110\\2\$</field>
+<same_source_ip/>
+<description>DOS: Origin IP \$(src_ip) blocked for 40 minutes on Debian due to a possible DOS attack</description>
+</rule>
+</group>
+```
 
-*\<rule id="100301" level="12" frequency="100" timeframe="60" ignore="1800"\>*
-
-*\<if_matched_group\>suricata\</if_matched_group\>*
-
-*\<field name="alert.signature_id"\>^2210036\$\|^2210045\$\|^2210046\$\|^2210035\$\</field\>*
-
-*\<field name="dest_ip"\>^172\\23\\110\\3\$\</field\>*
-
-*\<same_source_ip/\>*
-
-*\<description\>DOS: Origin IP \$(src_ip) blocked for 30 minutes on Rocky due to a possible DOS attack\</description\>*
-
-*\</rule\>*
-
-*\<rule id="100302" level="12" frequency="100" timeframe="60" ignore="2400"\>*
-
-*\<if_matched_group\>suricata\</if_matched_group\>*
-
-*\<field name="alert.signature_id"\>^2210036\$\|^2210045\$\|^2210046\$\|^2210035\$\</field\>*
-
-*\<field name="dest_ip"\>^172\\23\\110\\2\$\</field\>*
-
-*\<same_source_ip/\>*
-
-*\<description\>DOS: Origin IP \$(src_ip) blocked for 40 minutes on Debian due to a possible DOS attack\</description\>*
-
-*\</rule\>*
-
-*\</group\>*
 
 ### 6.5.4 Active response no Wazuh Manager (ossec.conf)
 
@@ -2503,29 +2454,21 @@ Depois de criadas as regras de deteção, foi configurado o **active response** 
 
 **Excerto (ossec.conf):**
 
-*\<active-response\>*
+```xml
+<active-response>
+<command>firewalld-drop</command>
+<location>local</location>
+<rules_id>100301</rules_id>
+<timeout>1800</timeout>
+</active-response>
+<active-response>
+<command>firewalld-drop</command>
+<location>local</location>
+<rules_id>100302</rules_id>
+<timeout>2400</timeout>
+</active-response>
+```
 
-*\<command\>firewalld-drop\</command\>*
-
-*\<location\>local\</location\>*
-
-*\<rules_id\>100301\</rules_id\>*
-
-*\<timeout\>1800\</timeout\>*
-
-*\</active-response\>*
-
-*\<active-response\>*
-
-*\<command\>firewalld-drop\</command\>*
-
-*\<location\>local\</location\>*
-
-*\<rules_id\>100302\</rules_id\>*
-
-*\<timeout\>2400\</timeout\>*
-
-*\</active-response\>*
 
 **Aplicação das alterações (reinício do serviço)**
 
@@ -2862,37 +2805,27 @@ Foram criadas duas regras no local_rules.xml, uma para cada servidor, garantindo
 
 **Excerto (local_rules.xml):**
 
-*\<group name="local,suricata,"\>*
+```xml
+<group name="local,suricata,">
+<rule id="100401" level="12">
+<if_matched_group>suricata</if_matched_group>
+<field name="alert.signature_id">^910040\$</field>
+<field name="dest_ip">^172\\23\\110\\3\$</field>
+<description>IP \$(src_ip) blocked for 1 hour on Rocky due to a possible Web Scan</description>
+</rule>
+<rule id="100402" level="12">
+<if_matched_group>suricata</if_matched_group>
+<field name="alert.signature_id">^910040\$</field>
+<field name="dest_ip">^172\\23\\110\\2\$</field>
+<description>IP \$(src_ip) blocked for 2 hours on Debian due to a possible Web Scan</description>
+</rule>
+</group>
+```
 
-*\<rule id="100401" level="12"\>*
-
-*\<if_matched_group\>suricata\</if_matched_group\>*
-
-*\<field name="alert.signature_id"\>^910040\$\</field\>*
-
-*\<field name="dest_ip"\>^172\\23\\110\\3\$\</field\>*
-
-*\<description\>IP \$(src_ip) blocked for 1 hour on Rocky due to a possible Web Scan\</description\>*
-
-*\</rule\>*
-
-*\<rule id="100402" level="12"\>*
-
-*\<if_matched_group\>suricata\</if_matched_group\>*
-
-*\<field name="alert.signature_id"\>^910040\$\</field\>*
-
-*\<field name="dest_ip"\>^172\\23\\110\\2\$\</field\>*
-
-*\<description\>IP \$(src_ip) blocked for 2 hours on Debian due to a possible Web Scan\</description\>*
-
-*\</rule\>*
-
-*\</group\>*
 
 **O que esta regra faz na prática:**
 
-- ***\<if_matched_group\>suricata\</if_matched_group\>***  
+- ***`<if_matched_group>suricata</if_matched_group>`***  
   Garante que o Wazuh só avalia eventos que já foram identificados como alertas do Suricata.
 
 - ***\<field name="alert.signature_id"\>^910040\$\</field\>***
@@ -2903,7 +2836,7 @@ Foram criadas duas regras no local_rules.xml, uma para cada servidor, garantindo
 
 > Faz o “split” por alvo: se o scan for contra o **Rocky**, dispara 100401; se for contra o **Debian**, dispara 100402.
 
-- ***\<description\>...\</description\>***  
+- ***`<description>...</description>`***  
   Produz uma mensagem clara no dashboard, incluindo o **IP de origem** do scan (\$(src_ip)).
 
 #### Active Response no Wazuh-manager (ossec.conf)
@@ -2920,29 +2853,21 @@ Após criar as regras, foram adicionados dois blocos de *\<active-response\>* no
 
 **Excerto (ossec.conf):**
 
-*\<active-response\>*
+```xml
+<active-response>
+<command>firewalld-drop</command>
+<location>local</location>
+<rules_id>100401</rules_id>
+<timeout>3600</timeout>
+</active-response>
+<active-response>
+<command>firewalld-drop</command>
+<location>local</location>
+<rules_id>100402</rules_id>
+<timeout>7200</timeout>
+</active-response>
+```
 
-*\<command\>firewalld-drop\</command\>*
-
-*\<location\>local\</location\>*
-
-*\<rules_id\>100401\</rules_id\>*
-
-*\<timeout\>3600\</timeout\>*
-
-*\</active-response\>*
-
-*\<active-response\>*
-
-*\<command\>firewalld-drop\</command\>*
-
-*\<location\>local\</location\>*
-
-*\<rules_id\>100402\</rules_id\>*
-
-*\<timeout\>7200\</timeout\>*
-
-*\</active-response\>*
 
 Depois de guardar o ossec.conf, foi reiniciado o serviço wazuh-manager para que as novas configurações do Active Response fiquem ativas.
 
