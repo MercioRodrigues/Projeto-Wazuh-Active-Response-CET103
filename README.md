@@ -2837,7 +2837,7 @@ Ao longo deste projeto, mantive sempre a mesma disciplina de validação e audit
 
 # Bibliografia / Webgrafia
 
-**Wazuh (documentação e artigos)**
+### Wazuh (documentação e artigos)
 
 1.  Wazuh. **Wazuh – The Open Source Security Platform**. Disponível em: [https://wazuh.com/](https://wazuh.com/?utm_source=chatgpt.com)
 
@@ -2863,7 +2863,7 @@ Ao longo deste projeto, mantive sempre a mesma disciplina de validação e audit
 
 11. Wazuh Blog. **Responding to network attacks with Suricata and Wazuh XDR**. Disponível em: [https://wazuh.com/blog/responding-to-network-attacks-with-suricata-and-wazuh-xdr/](https://wazuh.com/blog/responding-to-network-attacks-with-suricata-and-wazuh-xdr/?utm_source=chatgpt.com)
 
-**Suricata (documentação e gestão de regras)**
+### Suricata (documentação e gestão de regras)
 
 12. Open Information Security Foundation (OISF). **Suricata User Guide (8.0.2)**. Disponível em: [https://docs.suricata.io/](https://docs.suricata.io/?utm_source=chatgpt.com)
 
@@ -2875,7 +2875,7 @@ Ao longo deste projeto, mantive sempre a mesma disciplina de validação e audit
 
 16. Cloudspinx. **Install Suricata on Rocky Linux 8/AlmaLinux 8**. Disponível em: <https://cloudspinx.com/install-suricata-on-rocky-linux-8almalinux-8/>
 
-**Ferramentas de teste**
+### Ferramentas de teste
 
 17. Nmap Project. **Nmap Reference Guide (man page)**. Disponível em: <https://nmap.org/book/man.html>
 
