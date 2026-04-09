@@ -613,7 +613,10 @@ O Audit fica instalado no Rocky e o auditd fica funcional, permitindo que o Wazu
 
 **Comandos:**
 
+```bash
 Restart-Service -Name wazuh
+```
+
 
 ![](images/image43.png)
 ***Figura 41 —** Reinício do serviço do agente Wazuh via PowerShell (Restart-Service -Name wazuh).*
@@ -1374,20 +1377,20 @@ pip install pyinstaller
 <https://documentation.wazuh.com/current/proof-of-concept-guide/detect-remove-malware-virustotal.html#configuration-for-the-windows-endpoint>
 
 ![](images/image101.png)
-***Figura 81 –** Windows: criação/edição do script remove-threat.py (com definição do caminho do log em C:\Program Files (x86)`\ossec-agent\active-response\active-responses.log).*
+***Figura 81 –** Windows: criação/edição do script remove-threat.py (com definição do caminho do log em C:\Program Files (x86)\ossec-agent\active-response\active-responses.log).*
 
 4.  **Compilação do script para executável e integração no Wazuh Agent**  
     O script foi compilado com o PyInstaller para gerar o executável **remove-threat.exe** e, de seguida, foi copiado para a pasta do Wazuh Agent destinada a **Active Response**. Por fim, foi reiniciado o serviço do agente para aplicar as alterações.
 
 **Comandos (PowerShell):**
 
+```bash
 pyinstaller -F .\remove-threat.py
-
-Copy-Item ".\dist\remove-threat.exe" "C:\Program Files (x86)`\ossec-agent\active-response\bin\\
-
-Get-Item "C:\Program Files (x86)`\ossec-agent\active-response\bin\remove-threat.exe"
-
+Copy-Item ".\dist\remove-threat.exe" "C:\Program Files (x86)\ossec-agent\active-response\bin\\
+Get-Item "C:\Program Files (x86)\ossec-agent\active-response\bin\remove-threat.exe"
 Restart-Service -Name Wazuh
+```
+
 
 ![](images/image102.png)
 ***Figura 82 –** Windows PowerShell: compilação do script com pyinstaller -F, gerando o executável.*
@@ -2223,11 +2226,17 @@ O **GoldenEye** é uma ferramenta que gera carga elevada contra um alvo HTTP/HTT
 
 **Comandos (Kali):**
 
+```bash
 git clone https://github.com/jseidl/GoldenEye.git
+```
+
 
 cd GoldenEye
 
+```bash
 ./goldeneye.py http://www.marcio.local
+```
+
 
 ![](images/image153.png)
 ***Figura 133 –** Kali: obtenção do GoldenEye e primeira execução para gerar carga HTTP contra o alvo.*
@@ -2365,9 +2374,11 @@ Por fim, foi executado novamente o teste DOS no Kali contra os dois websites (Ro
 
 **Comandos (Kali):**
 
+```bash
 ./goldeneye.py http://www.marcio.local
-
 ./goldeneye.py http://www.rodrigues.local
+```
+
 
 #### Validação no Wazuh (threat hunting)
 
