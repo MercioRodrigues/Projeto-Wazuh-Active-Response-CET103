@@ -1,13 +1,12 @@
 
 # Índice
 
-- [Índice](#índice)
 - [Introdução](#introdução)
 - [Objetivos](#objetivos)
 - [1. Diagrama de Rede](#1-diagrama-de-rede)
   - [1.1 Dispositivos na Rede](#11-dispositivos-na-rede)
-      - [Identificação de IPs internos, hostnames](#identificação-de-ips-internos-hostnames)
-      - [Inventário do laboratório (rede IntNet)](#inventário-do-laboratório-rede-intnet)
+    - [Identificação de IPs internos, hostnames](#identificação-de-ips-internos-hostnames)
+    - [Inventário do laboratório (rede IntNet)](#inventário-do-laboratório-rede-intnet)
 - [2. Wazuh](#2-wazuh)
   - [2.1 O que é o Wazuh?](#21-o-que-é-o-wazuh)
     - [2.1.1 Como funciona (arquitetura e fluxo de dados)](#211-como-funciona-arquitetura-e-fluxo-de-dados)
@@ -54,7 +53,7 @@
       - [Identificação da interface de rede e edição do ficheiro de configuração](#identificação-da-interface-de-rede-e-edição-do-ficheiro-de-configuração)
       - [Teste rápido de funcionamento](#teste-rápido-de-funcionamento)
     - [6.2.3 Instalação e Configuração Suricata no Rocky](#623-instalação-e-configuração-suricata-no-rocky)
-      - [Instalação do Suricata](#instalação-do-suricata-debian)
+      - [Instalação do Suricata](#instalação-do-suricata)
       - [Atualização de regras (suricata-update)](#atualização-de-regras-suricata-update)
       - [Identificação da interface e configuração](#identificação-da-interface-e-configuração)
       - [Teste de funcionamento e validação local (fast.log)](#teste-de-funcionamento-e-validação-local-fastlog)
@@ -92,12 +91,13 @@
       - [Active Response no Wazuh-manager (ossec.conf)](#active-response-no-wazuh-manager-ossecconf)
     - [6.6.5 Testes finais e Prova](#665-testes-finais-e-prova)
       - [Execução do scan e criação de evidência (Kali/OWASP ZAP)](#execução-do-scan-e-criação-de-evidência-kaliowasp-zap)
-      - [Confirmação no Wazuh](#confirmação-no-wazuh-threat-hunting-de-que-a-regra-dispara)
+      - [Confirmação no Wazuh](#confirmação-no-wazuh)
       - [Prova local no Rocky e no Debian (auditd)](#prova-local-no-rocky-e-no-debian-auditd)
 - [Conclusão](#conclusão)
-- [Bibliografia / Webgrafia](#bibliografia-webgrafia)
+- [Bibliografia / Webgrafia](#bibliografia--webgrafia)
 
 ---
+
 
 # Introdução
 
@@ -144,7 +144,6 @@ Ao longo do trabalho, a abordagem foi sempre **evidence-based**: para cada confi
 
 ![](images/image2.png)
 
-## 
 
 ## 1.1 Dispositivos na Rede
 
@@ -502,7 +501,6 @@ O objetivo desta secção é configurar o **FIM** de forma a que o Wazuh gere al
 
 ## 4.1. Instalar/activar o Audit e preparar o modo whodata
 
-##  
 
 Para que o FIM consiga indicar **“quem fez o quê”** (utilizador/processo), vou usar o modo **whodata**.
 
@@ -510,7 +508,6 @@ No **Linux**, isto depende do subsistema **auditd** (Audit) e respetivos plugins
 
 No **Windows**, ativei a auditoria necessária via políticas locais e reiniciei o serviço do agente, para garantir que os eventos passam a ser recolhidos.
 
-### 
 
 ### 4.1.1. Instalar no Debian (Mrodrigues)
 
@@ -538,11 +535,6 @@ sudo systemctl restart auditd wazuh-agent
 
 O auditd fica instalado e operacional no Debian, e o wazuh-agent fica reiniciado para que, mais à frente, o FIM em modo *whodata* consiga identificar utilizador/ação nos diretórios monitorizados.
 
-### 
-
-### 
-
-### 
 
 ### 4.1.2. Instalar no Rocky (MR)
 
@@ -1326,7 +1318,6 @@ O ausearch permite evidenciar os eventos do ficheiro com **timestamps** e as ope
 
 Ficou comprovado que, no Rocky Linux, a criação do ficheiro EICAR no diretório monitorizado desencadeia a validação via VirusTotal e a execução automática do **Active Response**, removendo o ficheiro. A prova é suportada tanto pela correlação local (eventos CREATE/DELETE + timestamps) como pela sequência de eventos visível no Wazuh (VirusTotal + execução do script + “File deleted”+ timestamps).
 
-## 
 
 ## 5.5 Windows Active Response
 
@@ -1584,7 +1575,7 @@ Documentação: <https://documentation.wazuh.com/current/proof-of-concept-guide/
 Nesta subsecção foi realizada a instalação e configuração do **Suricata** no endpoint **Debian**, garantindo que o serviço fica a inspecionar o tráfego na interface correta e a gerar alertas que serão posteriormente recolhidos pelo **Wazuh Agent** (via eve.json, conforme definido no grupo Linux).  
 Documentação: <https://docs.suricata.io/en/suricata-8.0.2/install/debian.html>
 
-#### Instalação do Suricata (Debian)
+### Instalação do Suricata (Debian)
 
 Foi efetuada a atualização do sistema e a instalação do pacote **suricata** através do repositório.
 
@@ -1598,7 +1589,7 @@ sudo apt update && sudo apt upgrade -y && sudo apt install suricata -y
 ![](images/image112.png)
 ***Figura 92 –** Atualização do sistema e instalação do Suricata com apt (sudo apt update && sudo apt upgrade -y && sudo apt install suricata -y).*
 
-#### Atualização de regras (suricata-update)
+### Atualização de regras (suricata-update)
 
 Após a instalação, foi executado o suricata-update para descarregar e aplicar regras adicionais (*Emerging Threats*), garantindo um conjunto de assinaturas atualizado para deteção.
 
@@ -1614,7 +1605,7 @@ Tomei nota do caminho onde são guardadas as rules, para confirmar depois no fic
 ![](images/image113.png)
 ***Figura 93 –** Execução do suricata-update com download de regras (Emerging Threats) e escrita do ficheiro suricata.rules.*
 
-#### Identificação da interface de rede e edição do ficheiro de configuração
+### Identificação da interface de rede e edição do ficheiro de configuração
 
 Antes de iniciar a captura, foi verificada a interface de rede que recebe tráfego do laboratório (rede 172.23.110.0/29). No Debian, a interface utilizada é a **ens37**, com o IP **172.23.110.2**. Em seguida foi aberto o ficheiro de configuração principal do Suricata.
 
@@ -1686,7 +1677,7 @@ sudo systemctl status suricata
 ![](images/image118.png)
 ***Figura 98 –** Debian: reinício do serviço e validação do estado do suricata.service como **active (running)**.*
 
-#### Teste rápido de funcionamento
+### Teste rápido de funcionamento
 
 Para comprovar que a configuração básica do Suricata funciona, foi realizado um **ping** a partir do Kali para o Debian (172.23.110.2). De seguida, foi confirmada a geração de alertas no fast.log, que é o ficheiro onde são guardados os logs de alertas que disparam no Suricata. É possível verificar que surgem eventos do tipo \**GPL ICMP PING NIX*.
 
@@ -1719,7 +1710,7 @@ Documentação:<https://docs.suricata.io/en/suricata-8.0.2/install/rpm.html>
 
 Tutorial configuração: <https://cloudspinx.com/install-suricata-on-rocky-linux-8almalinux-8/>
 
-#### Instalação do Suricata
+### Instalação do Suricata
 
 **Atualização do sistema e ativação de repositórios (EPEL)**
 
@@ -1773,7 +1764,7 @@ sudo systemctl start suricata
 ![](images/image125.png)
 ***Figura 105 –** Rocky via ssh: validação da versão (suricata -V) e gestão do serviço (systemctl status/enable/start suricata).*
 
-#### Atualização de regras (suricata-update)
+### Atualização de regras (suricata-update)
 
 De seguida, à semelhança com o que foi feito no Debian, foi executado o suricata-update para descarregar e aplicar regras adicionais (Emerging Threats), assegurando que o motor IDS trabalha com assinaturas atualizadas.
 
@@ -1787,7 +1778,7 @@ sudo suricata-update
 ![](images/image126.png)
 ***Figura 106 –** Rocky via ssh: execução do suricata-update e escrita das regras (suricata.rules/classification) após download.*
 
-#### Identificação da interface e configuração
+### Identificação da interface e configuração
 
 Antes de iniciar a configuração, foi identificada a interface de rede usada no laboratório. No Rocky, o tráfego relevante encontra-se na interface **ens192**, com IP **172.23.110.3/29**. Foi depois editado o ficheiro de configuração do Suricata e o ficheiro de opções do serviço, para garantir que o daemon arranca com a interface e configurações corretas.
 
@@ -1843,7 +1834,7 @@ Foi definida a interface **ens192** no bloco af-packet, assegurando captura cont
 ![](images/image130.png)
 ***Figura 110 –** Rocky via ssh (suricata.yaml): seleção da interface ens192 no bloco af-packet.*
 
-#### Teste de funcionamento e validação local (fast.log)
+### Teste de funcionamento e validação local (fast.log)
 
 Tal como feito no Debian para validar rapidamente a geração de alertas, foi efetuado um teste simples de conectividade (ICMP) a partir do Kali e confirmada a existência de eventos no fast.log, surgindo alertas do tipo \**GPL ICMP PING NIX*.
 
@@ -1882,7 +1873,7 @@ Antes de executar os cenários do enunciado (Nmap, DoS e ZAP com bloqueios tempo
 
 ### 6.3.1 Preparação dos Agentes
 
-#### Instalação do firewalld no Debian (uniformização do cenário)
+### Instalação do firewalld no Debian (uniformização do cenário)
 
 Como o **Rocky** já utiliza *firewalld* por defeito, foi instalada a mesma firewall no **Debian (que no meu caso vinha sem firewall)**, de forma a uniformizar a estratégia de bloqueio de IPs nos dois servidores.
 
@@ -1949,7 +1940,7 @@ sudo auditctl -l
 
 **Nota:** A regra para FIM wazuh_fim que mostra nas imagens foi adicionada automaticamente pelo wazuh a quando da configuração do FIM numa das secções anteriores, não foi necessário nenhuma adição da minha parte.
 
-#### Criação dos sites conforme o enunciado
+### Criação dos sites conforme o enunciado
 
 Para suportar os cenários de DoS e ZAP, foram criados dois VirtualHosts (um em cada servidor), servindo como alvos HTTP:
 
@@ -2041,7 +2032,7 @@ Num contexto defensivo, este comportamento é frequentemente classificado como *
 
 ### 6.4.2 Configuração do cenário de testes
 
-#### Redução de “ruído” no Suricata (thresholds).
+### Redução de “ruído” no Suricata (thresholds).
 
 Para evitar excesso de alertas repetidos no Wazuh durante a execução de scans, foram adicionados **thresholds** no Suricata tanto no Debian como no Rocky para limitar a geração de alertas associados ao script Nmap (para limitar 1 alerta por 60s por IP de origem).
 
@@ -2081,7 +2072,7 @@ Se um mesmo IP de origem disparar a regra 2009358 (ou 2009359) muitas vezes num 
 
 <u>**Nota:** isto **não desativa** a deteção — apenas reduz a repetição de alertas.</u>
 
-####  Regras no Wazuh (deteção específica por destino)
+### Regras no Wazuh (deteção específica por destino)
 
 Como o enunciado exige um comportamento **individualizado por alvo**, foram criadas duas regras no local_rules.xml, cada uma com o seu destino e tempo de bloqueio:
 
@@ -2120,7 +2111,7 @@ Como o enunciado exige um comportamento **individualizado por alvo**, foram cria
 
 Estas regras vão servir como base para o active response saber quando ser acionado.
 
-#### Active response no Wazuh Manager (ossec.conf)
+### Active response no Wazuh Manager (ossec.conf)
 
 Após as regras de deteção, foi configurado o **active response** no ossec.conf para executar o comando **firewalld-drop** quando as regras anteriores dispararem:
 
@@ -2143,7 +2134,7 @@ sudo systemctl restart wazuh-manager
 
 ### 6.4.3 Testes e provas
 
-#### Execução do scan (Kali)
+### Execução do scan (Kali)
 
 Foram executados vários testes com Nmap. Para esta validação devem ser considerados **apenas os dois últimos scans**, pois são os que correspondem ao cenário final já com o active response aplicado (os anteriores foram realizados antes e fora da configuração final).
 
@@ -2161,7 +2152,7 @@ sudo nmap -sS --script=vuln 172.23.110.*
 ![](images/image149.png)
 ***Figura 129 –** Kali: Execução dos scans Nmap finais a partir do Kali/Parrot (Rocky e Debian) com timestamps que permitem correlação com os alertas.*
 
-#### Evidência no Wazuh (alerta + ação)
+### Evidência no Wazuh (alerta + ação)
 
 **No Wazuh, é possível observar:**
 
@@ -2174,7 +2165,7 @@ sudo nmap -sS --script=vuln 172.23.110.*
 ![](images/image150.png)
 ***Figura 130 –** Wazuh Threat Hunting: eventos que mostram a deteção do scan (Rocky/Debian) e a execução do active response (add/delete).*
 
-#### Prova do bloqueio local (auditoria do firewalld)
+### Prova do bloqueio local (auditoria do firewalld)
 
 Para evidenciar tecnicamente o bloqueio, foram recolhidos logs de auditoria que mostram a execução do firewall-cmd pelo utilizador/grupo do Wazuh (ex.: gid=wazuh), incluindo:
 
@@ -2202,7 +2193,6 @@ Nesta secção foi possível validar um fluxo completo de **deteção → correl
 
 Nesta secção foi implementado um mecanismo de deteção + resposta automática (active response) para lidar com um ataque DoS (Denial of Service) executado a partir do Kali contra os websites publicados no Rocky e no Debian. Tal como nas secções anteriores, a deteção é suportada pelos alertas do Suricata, a correlação é feita no Wazuh (regras locais) e a mitigação é aplicada automaticamente no endpoint alvo através do **firewalld-drop**, bloqueando temporariamente o IP atacante pelo período definido no enunciado.
 
-### 
 
 ### 6.5.1 O que é um ataque DOS
 
@@ -2241,7 +2231,7 @@ cd GoldenEye
 ![](images/image153.png)
 ***Figura 133 –** Kali: obtenção do GoldenEye e primeira execução para gerar carga HTTP contra o alvo.*
 
-#### Captura dos primeiros eventos no Wazuh 
+### Captura dos primeiros eventos no Wazuh
 
 Após a execução do ataque, foi efetuada validação no Wazuh Dashboard. Ao analisar os eventos no **Threat Hunting** e no **Discover**, foi possível observar que determinados alertas do Suricata surgiam de forma consistente durante a execução do DoS. Em particular, a análise dos campos permitiu identificar **signature_id** recorrentes que servirão de base para a regra de correlação.
 
@@ -2264,7 +2254,7 @@ Com base na análise em Discovery/Threat Hunting, foi possível identificar um c
 
 Nesta subsecção foram criadas regras no **local_rules.xml** com base nos **signature_id** identificados durante o ataque DOS, e foi aplicado o **Active Response** no ossec.conf do Wazuh-manager para executar automaticamente o **firewalld-drop** no endpoint alvo.
 
-#### Regras no Wazuh (correlação por destino)
+### Regras no Wazuh (correlação por destino)
 
 Como o enunciado exige tempos diferentes por alvo, foram criadas **duas regras** distintas.
 
@@ -2358,10 +2348,6 @@ sudo systemctl restart wazuh-manager
 ```
 
 
-### 
-
-### 
-
 ### 6.5.5 Testes finais e Provas
 
 Por fim, foi executado novamente o teste DOS no Kali contra os dois websites (Rocky e Debian), com o objetivo de gerar tráfego suficiente para ultrapassar o limiar das regras e permitir a fase seguinte (provas do bloqueio).
@@ -2380,7 +2366,7 @@ Por fim, foi executado novamente o teste DOS no Kali contra os dois websites (Ro
 ```
 
 
-#### Validação no Wazuh (threat hunting)
+### Validação no Wazuh (threat hunting)
 
 Após a execução do ataque, foi validado no **Threat Hunting** que as regras customizadas **100301 (Rocky)** e **100302 (Debian)** foram efetivamente disparadas, e que o Wazuh executou o **active response** associado ao comando firewalld-drop.
 
@@ -2393,7 +2379,7 @@ Para esta validação foi aplicado um filtro por rule.id, incluindo:
 ![](images/image162.png)
 ***Figura 142 –** Wazuh Threat Hunting: evidência do disparo das regras **100301/100302** e dos eventos **657** (“Active response: … firewalld-drop - add/delete”).*
 
-#### Validação Local (Agentes)
+### Validação Local (Agentes)
 
 Em complemento, foi ainda confirmada a execução ao nível do sistema através dos logs de auditoria (auditd), usando o *key* wazuh-firewalld, onde se observa explicitamente o comando executado pelo Wazuh (gid=wazuh):
 
@@ -2634,7 +2620,7 @@ Foi repetido o mesmo procedimento no **Debian**, garantindo que ambos os servido
 
 Ao colocar estes padrões no http.uri com **PCRE**, a regra torna-se eficaz para apanhar este tipo de tráfego anómalo, mesmo que varie ligeiramente o conteúdo do scan. O uso de **threshold** disparando apenas quando existe repetição suficiente do padrão (comportamento típico de scan automatizado).
 
-#### Confirmação no Wazuh (Threat Hunting) de que a regra dispara
+### Confirmação no Wazuh (Threat Hunting) de que a regra dispara
 
 Após repetir o scan no ZAP, foi possível confirmar no Wazuh (Threat Hunting) que a regra criada no Suricata começou a surgir no índice de eventos (“LOCAL ZAP-like web scan/fuzzing: suspicious URIs…”). Isto valida que:
 
@@ -2700,7 +2686,7 @@ Foram criadas duas regras no local_rules.xml, uma para cada servidor, garantindo
 - **`<description>...</description>`**  
   Produz uma mensagem clara no dashboard, incluindo o **IP de origem** do scan (`$(src_ip)).
 
-#### Active Response no Wazuh-manager (ossec.conf)
+### Active Response no Wazuh-manager (ossec.conf)
 
 Após criar as regras, foram adicionados dois blocos de `<active-response>` no ossec.conf do manager, ambos a usar o comando **firewalld-drop** (bloqueio via firewalld/rich-rule), mas com timeouts diferentes conforme o enunciado:
 
@@ -2751,11 +2737,8 @@ sudo systemctl restart wazuh-manager
 
 3.  O bloqueio é aplicado e removido automaticamente com tempos **coerentes com o enunciado** (**1h** no Rocky e **2h** no Debian).
 
-#### 
 
-#### 
-
-#### Execução do scan e criação de evidência (Kali/OWASP ZAP)
+### Execução do scan e criação de evidência (Kali/OWASP ZAP)
 
 Foi efetuado um scan ao site [**www.marcio.local**](http://www.marcio.local) (servidor Rocky). No ZAP observa-se que o scan parou a meio, não tendo sim completado, o que é um bom indicador de que foi bloqueado. Ainda para prova é possível ver o timestamp do momento do teste, confirmando o período em que o tráfego foi gerado.
 
@@ -2767,7 +2750,7 @@ De seguida, foi repetido o procedimento para o site [**www.rodrigues.local**](ht
 ![](images/image177.png)
 ***Figura 157 –** OWASP ZAP: execução do scan ao [**www.rodrigues.local**](http://www.rodrigues.local) (Debian) e evidência temporal do tráfego gerado.*
 
-#### Confirmação no Wazuh 
+### Confirmação no Wazuh
 
 Após os scans, foi validado no **Wazuh Threat Hunting** que:
 
@@ -2780,7 +2763,7 @@ Após os scans, foi validado no **Wazuh Threat Hunting** que:
 ![](images/image178.png)
 ***Figura 158 –** Wazuh Threat Hunting: evidência do disparo das regras **100401/100402** e eventos **657** (add/delete), mostrando o IP **172.23.110.6** bloqueado 1h (Rocky) e 2h (Debian).*
 
-#### Prova local no Rocky e no Debian (auditd)
+### Prova local no Rocky e no Debian (auditd)
 
 Para além da evidência no dashboard, foi confirmada a execução localmente através do **auditd**, filtrando pelo *key* wazuh-firewalld. Assim é possível ver exatamente o comando que o Wazuh executou no sistema (firewall-cmd --add-rich-rule e depois --remove-rich-rule).
 
